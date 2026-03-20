@@ -158,7 +158,10 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
       <div class="topbar-title" id="topbar-title">Dashboard Financeiro</div>
     </div>
-    <div class="badge-time" id="clock">--:--:--</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button class="btn btn-outline btn-sm" onclick="carregarGitHub(false)" title="Recarregar dados do GitHub" style="font-size:.75rem;padding:5px 11px">🔄 Sincronizar</button>
+      <div class="badge-time" id="clock">--:--:--</div>
+    </div>
   </div>
 
   <!-- DASHBOARD -->
@@ -224,7 +227,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
           <button class="btn btn-primary" onclick="salvarProcesso()">💾 Salvar Processo</button>
           <span id="st-proc"></span>
         </div>
-      </div>
+      </div>]
       <div class="table-card">
         <div class="table-card-header"><h4>Processos</h4><span id="cnt-proc" class="badge badge-gold">0</span></div>
         <div class="table-wrap"><table><thead><tr><th>Número</th><th>Vara</th><th>Cliente</th><th>Natureza</th><th>Valor Causa</th><th>Status</th></tr></thead>
@@ -460,8 +463,30 @@ tr:hover td{background:rgba(255,255,255,.02)}
 <script>
 'use strict';
 
-/* ══════ CONFIG ══════ */
-const WEBHOOK = '';
+/* ══════ CONFIG ══════
+   ┌─────────────────────────────────────────────────────────────┐
+   │  PREENCHA AQUI COM SEUS DADOS ANTES DE USAR                │
+   │                                                             │
+   │  GITHUB_USER  → seu usuário no GitHub                      │
+   │  GITHUB_REPO  → nome do repositório (deve ser público)     │
+   │  GITHUB_BRANCH→ branch onde os JSONs estão (ex: "main")    │
+   │  WEBHOOK      → URL completa do seu Webhook no n8n         │
+   └─────────────────────────────────────────────────────────────┘ */
+const GITHUB_USER   = 'SEU_USUARIO';
+const GITHUB_REPO   = 'SEU_REPOSITORIO';
+const GITHUB_BRANCH = 'main';
+const WEBHOOK       = 'https://tyrannisingly-mesorrhine-anaya.ngrok-free.dev/webhook-test/finaceiro';
+
+/* URLs dos arquivos JSON no GitHub (raw) */
+const GH_RAW = (arquivo) =>
+  `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${arquivo}`;
+
+const GITHUB_FILES = {
+  db         : 'db.json',
+  processos  : 'processos.json',
+  repasses   : 'repasses.json',
+  extrato    : 'extrato.json',
+};
 
 /* ══════ DB ══════ */
 const db = {
@@ -532,8 +557,8 @@ function toast(msg,type='success'){
 }
 
 /* ══════ WEBHOOK ══════
-   Envia JSON com { acao, timestamp, dados } para o endpoint.
-   Não bloqueia o fluxo em caso de falha. */
+   Envia JSON com { acao, timestamp, dados } para o n8n.
+   Após envio bem-sucedido aguarda 2 s e recarrega dados do GitHub. */
 async function wh(acao, dados){
   try{
     const r=await fetch(WEBHOOK,{
@@ -541,10 +566,81 @@ async function wh(acao, dados){
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({acao,timestamp:new Date().toISOString(),dados})
     });
-    if(r.ok) toast(`Enviado: ${acao}`,'success');
-    else toast(`Webhook HTTP ${r.status}. Dados salvos localmente.`,'info');
+    if(r.ok){
+      toast(`✅ Enviado: ${acao}`,'success');
+      // Aguarda o n8n processar e então recarrega os dados do GitHub
+      setTimeout(()=>carregarGitHub(true), 2000);
+    } else {
+      toast(`Webhook HTTP ${r.status}. Verifique o n8n.`,'info');
+    }
   }catch(e){
-    toast('Webhook indisponível — dados salvos localmente.','info');
+    toast('Webhook indisponível — dado salvo localmente.','info');
+  }
+}
+
+/* ══════ CARGA DO GITHUB ══════
+   Lê os 4 arquivos JSON do repositório GitHub e popula o db.
+   Quando silencioso=true não exibe toast de "Carregando...". */
+async function carregarGitHub(silencioso=false){
+  if(!silencioso) toast('🔄 Sincronizando com GitHub...','info');
+
+  // Limpa o db para evitar duplicatas no reload
+  Object.keys(db).forEach(k=>{ db[k]=[]; });
+  // Limpa tabelas visuais
+  ['tb-clientes','tb-processos','tb-advogados','tb-contas',
+   'tb-recebiveis','tb-despesas','tb-repasses','tb-transf'].forEach(id=>{
+    const el=g(id);
+    if(el) el.innerHTML='<tr class="empty-row"><td colspan="99">Carregando...</td></tr>';
+  });
+
+  try{
+    // Busca os 4 arquivos em paralelo (com cache-bust para sempre pegar a versão mais nova)
+    const bust = '?t='+Date.now();
+    const [resDb, resProc, resRep, resExt] = await Promise.allSettled([
+      fetch(GH_RAW(GITHUB_FILES.db)      + bust),
+      fetch(GH_RAW(GITHUB_FILES.processos) + bust),
+      fetch(GH_RAW(GITHUB_FILES.repasses)  + bust),
+      fetch(GH_RAW(GITHUB_FILES.extrato)   + bust),
+    ]);
+
+    // Helper: parse seguro
+    const parseJSON = async (res) => {
+      if(res.status==='fulfilled' && res.value.ok){
+        try{ return await res.value.json(); }catch(e){ return null; }
+      }
+      return null;
+    };
+
+    const dataDb   = await parseJSON(resDb);
+    const dataProc = await parseJSON(resProc);
+    const dataRep  = await parseJSON(resRep);
+    const dataExt  = await parseJSON(resExt);
+
+    // Mescla os dados: db.json pode conter qualquer chave do objeto db
+    // Os outros arquivos são arrays com chave implícita
+    const merged = {};
+    if(dataDb   && typeof dataDb==='object' && !Array.isArray(dataDb))   Object.assign(merged, dataDb);
+    if(dataProc && Array.isArray(dataProc))  merged.processos   = [...(merged.processos||[]), ...dataProc];
+    if(dataProc && typeof dataProc==='object' && !Array.isArray(dataProc)) Object.assign(merged, dataProc);
+    if(dataRep  && Array.isArray(dataRep))   merged.repasses    = [...(merged.repasses||[]),  ...dataRep];
+    if(dataRep  && typeof dataRep==='object' && !Array.isArray(dataRep))  Object.assign(merged, dataRep);
+    if(dataExt  && Array.isArray(dataExt))   merged.extrato     = dataExt;
+    if(dataExt  && typeof dataExt==='object' && !Array.isArray(dataExt))  Object.assign(merged, dataExt);
+
+    // Carrega os dados mesclados via loadFromJSON
+    loadFromJSON(merged);
+
+    if(silencioso) toast('🔄 Dados atualizados.','info');
+    else toast('✅ Dados carregados do GitHub.','success');
+
+  }catch(e){
+    toast('❌ Erro ao buscar dados do GitHub: '+e.message,'error');
+    // Limpa o "Carregando..." das tabelas
+    ['tb-clientes','tb-processos','tb-advogados','tb-contas',
+     'tb-recebiveis','tb-despesas','tb-repasses','tb-transf'].forEach(id=>{
+      const el=g(id);
+      if(el) el.innerHTML='<tr class="empty-row"><td colspan="99">Erro ao carregar dados.</td></tr>';
+    });
   }
 }
 
@@ -1134,60 +1230,150 @@ function renderInadimp(){
 }
 
 /* ══════════════════════════════════
-   DADOS DE DEMONSTRAÇÃO
+   CARGA DE DADOS EXTERNOS
+   Chame loadFromJSON(data) com o objeto vindo do n8n ou de um arquivo .json.
+   Estrutura esperada (todos os campos são opcionais):
+   {
+     clientes:    [...],
+     processos:   [...],
+     advogados:   [...],
+     contas:      [...],
+     recebiveis:  [...],
+     despesas:    [...],
+     repasses:    [...],
+     transferencias: [...]
+   }
 ══════════════════════════════════ */
-function loadDemo(){
-  const ds=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().split('T')[0];};
+function loadFromJSON(data){
+  if(!data||typeof data!=='object') return;
 
-  // Clientes demo
-  const c1={id:uid(),nome:'João Pereira Silva',tipo:'PF',cpf_cnpj:'123.456.789-00',email:'joao@email.com',telefone:'(84) 99999-1111',endereco:'Rua das Flores, 100 - Natal/RN'};
-  const c2={id:uid(),nome:'Construtora Alpha Ltda',tipo:'PJ',cpf_cnpj:'12.345.678/0001-00',email:'alpha@construtora.com',telefone:'(84) 3333-4444',endereco:'Av. Rio Branco, 500 - Natal/RN'};
-  db.clientes.push(c1,c2);
-  prependRow('tb-clientes',`<tr><td>${esc(c1.nome)}</td><td><span class="badge badge-blue">PF</span></td><td style="font-family:'DM Mono',monospace;font-size:.8rem">${c1.cpf_cnpj}</td><td>${c1.email}</td><td>${c1.telefone}</td><td>${c1.endereco}</td></tr>`);
-  prependRow('tb-clientes',`<tr><td>${esc(c2.nome)}</td><td><span class="badge badge-gold">PJ</span></td><td style="font-family:'DM Mono',monospace;font-size:.8rem">${c2.cpf_cnpj}</td><td>${c2.email}</td><td>${c2.telefone}</td><td>${c2.endereco}</td></tr>`);
-  setText('cnt-cli',db.clientes.length);
+  // Clientes
+  if(Array.isArray(data.clientes)){
+    data.clientes.forEach(c=>{
+      if(!c.id) c.id=uid();
+      db.clientes.push(c);
+      prependRow('tb-clientes',`<tr>
+        <td>${esc(c.nome)}</td>
+        <td><span class="badge ${c.tipo==='PF'?'badge-blue':'badge-gold'}">${esc(c.tipo)}</span></td>
+        <td style="font-family:'DM Mono',monospace;font-size:.8rem">${esc(c.cpf_cnpj)}</td>
+        <td>${esc(c.email)||'—'}</td><td>${esc(c.telefone)||'—'}</td><td>${esc(c.endereco)||'—'}</td>
+      </tr>`);
+    });
+    setText('cnt-cli',db.clientes.length);
+  }
 
-  // Processos demo
-  const p1={id:uid(),numero:'0001234-10.2024.8.20.0001',vara:'1ª Vara Trabalhista - Natal',cliente_id:c1.id,valor_causa:85000,natureza:'Trabalhista',status:'Em andamento'};
-  const p2={id:uid(),numero:'0005678-22.2024.8.20.0011',vara:'2ª Vara Cível - Natal',cliente_id:c2.id,valor_causa:350000,natureza:'Cível',status:'Aguardando'};
-  db.processos.push(p1,p2);
-  prependRow('tb-processos',`<tr><td style="font-family:'DM Mono',monospace;font-size:.78rem">${p1.numero}</td><td>${p1.vara}</td><td>${esc(c1.nome)}</td><td>${p1.natureza}</td><td>${fm(p1.valor_causa)}</td><td><span class="badge badge-green">Em andamento</span></td></tr>`);
-  prependRow('tb-processos',`<tr><td style="font-family:'DM Mono',monospace;font-size:.78rem">${p2.numero}</td><td>${p2.vara}</td><td>${esc(c2.nome)}</td><td>${p2.natureza}</td><td>${fm(p2.valor_causa)}</td><td><span class="badge badge-yellow">Aguardando</span></td></tr>`);
-  setText('cnt-proc',db.processos.length);
+  // Processos
+  if(Array.isArray(data.processos)){
+    data.processos.forEach(p=>{
+      if(!p.id) p.id=uid();
+      db.processos.push(p);
+      const cli=db.clientes.find(c=>c.id==p.cliente_id);
+      const sc={'Em andamento':'badge-green','Aguardando':'badge-yellow','Encerrado':'badge-red','Suspenso':'badge-blue'}[p.status]||'badge-gold';
+      prependRow('tb-processos',`<tr>
+        <td style="font-family:'DM Mono',monospace;font-size:.78rem">${esc(p.numero)}</td>
+        <td>${esc(p.vara)}</td>
+        <td>${cli?esc(cli.nome):'—'}</td>
+        <td>${esc(p.natureza)}</td>
+        <td>${fm(p.valor_causa||0)}</td>
+        <td><span class="badge ${sc}">${esc(p.status)}</span></td>
+      </tr>`);
+    });
+    setText('cnt-proc',db.processos.length);
+  }
 
-  // Advogados demo
-  const a1={id:uid(),nome:'Dr. Carlos Mendonça',email:'carlos@escritorio.com',telefone:'(84) 99888-7766',cargo:'Sócio',banco:'Itaú',agencia:'1234',conta_bancaria:'56789-0',percentual:40};
-  const a2={id:uid(),nome:'Dra. Ana Rodrigues',email:'ana@escritorio.com',telefone:'(84) 99777-5544',cargo:'Advogado Associado',banco:'Bradesco',agencia:'4321',conta_bancaria:'98765-1',percentual:25};
-  db.advogados.push(a1,a2);
-  prependRow('tb-advogados',`<tr><td>${esc(a1.nome)}</td><td><span class="badge badge-gold">Sócio</span></td><td>${a1.email}</td><td>${a1.banco}</td><td>${a1.conta_bancaria}</td><td>40%</td></tr>`);
-  prependRow('tb-advogados',`<tr><td>${esc(a2.nome)}</td><td><span class="badge badge-gold">Advogado Associado</span></td><td>${a2.email}</td><td>${a2.banco}</td><td>${a2.conta_bancaria}</td><td>25%</td></tr>`);
-  setText('cnt-adv',db.advogados.length);
+  // Advogados
+  if(Array.isArray(data.advogados)){
+    data.advogados.forEach(a=>{
+      if(!a.id) a.id=uid();
+      db.advogados.push(a);
+      prependRow('tb-advogados',`<tr>
+        <td>${esc(a.nome)}</td>
+        <td><span class="badge badge-gold">${esc(a.cargo)}</span></td>
+        <td>${esc(a.email)||'—'}</td>
+        <td>${esc(a.banco)||'—'}</td><td>${esc(a.conta_bancaria)||'—'}</td>
+        <td>${a.percentual!=null?a.percentual+'%':'—'}</td>
+      </tr>`);
+    });
+    setText('cnt-adv',db.advogados.length);
+  }
 
-  // Contas bancárias demo
-  const ct1={id:uid(),banco:'Banco do Brasil',agencia:'0001',numero_conta:'12345-6',saldo_inicial:45000,saldo:45000,descricao:'Conta principal'};
-  const ct2={id:uid(),banco:'Itaú',agencia:'1234',numero_conta:'78900-1',saldo_inicial:12000,saldo:12000,descricao:'Conta de reserva'};
-  db.contas.push(ct1,ct2);
-  prependRow('tb-contas',`<tr><td>${ct1.banco}</td><td>${ct1.agencia}</td><td style="font-family:'DM Mono',monospace">${ct1.numero_conta}</td><td>${fm(ct1.saldo_inicial)}</td><td id="saldo-cta-${ct1.id}">${fm(ct1.saldo)}</td><td>${ct1.descricao}</td></tr>`);
-  prependRow('tb-contas',`<tr><td>${ct2.banco}</td><td>${ct2.agencia}</td><td style="font-family:'DM Mono',monospace">${ct2.numero_conta}</td><td>${fm(ct2.saldo_inicial)}</td><td id="saldo-cta-${ct2.id}">${fm(ct2.saldo)}</td><td>${ct2.descricao}</td></tr>`);
-  setText('cnt-cta',db.contas.length);
+  // Contas bancárias
+  if(Array.isArray(data.contas)){
+    data.contas.forEach(ct=>{
+      if(!ct.id) ct.id=uid();
+      if(ct.saldo==null) ct.saldo=parseFloat(ct.saldo_inicial)||0;
+      db.contas.push(ct);
+      prependRow('tb-contas',`<tr>
+        <td>${esc(ct.banco)}</td><td>${esc(ct.agencia)}</td>
+        <td style="font-family:'DM Mono',monospace">${esc(ct.numero_conta)}</td>
+        <td>${fm(ct.saldo_inicial)}</td>
+        <td id="saldo-cta-${ct.id}">${fm(ct.saldo)}</td>
+        <td>${esc(ct.descricao)||'—'}</td>
+      </tr>`);
+    });
+    setText('cnt-cta',db.contas.length);
+  }
 
-  // Recebíveis demo
-  db.recebiveis.push(
-    {id:uid(),cliente_id:c1.id,processo_id:p1.id,tipo:'Contratual',valor_total:9000,valor_parcela:3000,parcela_num:1,total_parcelas:3,data_venc:ds(-10),status:'Recebido',data_baixa:ds(-9)},
-    {id:uid(),cliente_id:c1.id,processo_id:p1.id,tipo:'Contratual',valor_total:9000,valor_parcela:3000,parcela_num:2,total_parcelas:3,data_venc:ds(5),status:'Pendente',data_baixa:null},
-    {id:uid(),cliente_id:c2.id,processo_id:p2.id,tipo:'Êxito',valor_total:17500,valor_parcela:17500,parcela_num:1,total_parcelas:1,data_venc:ds(-20),status:'Pendente',data_baixa:null},
-    {id:uid(),cliente_id:c2.id,processo_id:p2.id,tipo:'Contratual',valor_total:4800,valor_parcela:2400,parcela_num:1,total_parcelas:2,data_venc:ds(12),status:'Pendente',data_baixa:null}
-  );
+  // Recebíveis
+  if(Array.isArray(data.recebiveis)){
+    data.recebiveis.forEach(r=>{if(!r.id)r.id=uid();db.recebiveis.push(r);});
+  }
 
-  // Despesas demo
-  const d1={id:uid(),descricao:'Aluguel escritório',categoria:'Aluguel',valor:3500,data_venc:ds(2),fornecedor:'Imobiliária Star',processo_id:'',status:'Pendente'};
-  const d2={id:uid(),descricao:'Plano de TI',categoria:'Serviços de TI',valor:890,data_venc:ds(-3),fornecedor:'TechSoft',processo_id:'',status:'Pago'};
-  const d3={id:uid(),descricao:'Custas processuais',categoria:'Custas Judiciais',valor:450,data_venc:ds(7),fornecedor:'Tribunal',processo_id:p1.id,status:'Pendente'};
-  db.despesas.push(d1,d2,d3);
-  prependRow('tb-despesas',`<tr id="row-desp-${d1.id}"><td>${d1.descricao}</td><td><span class="badge badge-blue">${d1.categoria}</span></td><td style="color:var(--danger)">${fm(d1.valor)}</td><td>${fd(d1.data_venc)}</td><td>${d1.fornecedor}</td><td id="st-desp-${d1.id}"><span class="badge badge-yellow">Pendente</span></td><td><button class="btn btn-sm btn-success" onclick="pagarDesp(${d1.id})">✔ Pagar</button></td></tr>`);
-  prependRow('tb-despesas',`<tr id="row-desp-${d2.id}"><td>${d2.descricao}</td><td><span class="badge badge-blue">${d2.categoria}</span></td><td style="color:var(--danger)">${fm(d2.valor)}</td><td>${fd(d2.data_venc)}</td><td>${d2.fornecedor}</td><td id="st-desp-${d2.id}"><span class="badge badge-green">Pago</span></td><td>—</td></tr>`);
-  prependRow('tb-despesas',`<tr id="row-desp-${d3.id}"><td>${d3.descricao}</td><td><span class="badge badge-blue">${d3.categoria}</span></td><td style="color:var(--danger)">${fm(d3.valor)}</td><td>${fd(d3.data_venc)}</td><td>${d3.fornecedor}</td><td id="st-desp-${d3.id}"><span class="badge badge-yellow">Pendente</span></td><td><button class="btn btn-sm btn-success" onclick="pagarDesp(${d3.id})">✔ Pagar</button></td></tr>`);
-  setText('cnt-desp',db.despesas.length);
+  // Despesas
+  if(Array.isArray(data.despesas)){
+    data.despesas.forEach(d=>{
+      if(!d.id) d.id=uid();
+      db.despesas.push(d);
+      const sc=d.status==='Pago'?'badge-green':'badge-yellow';
+      const btn=d.status!=='Pago'?`<button class="btn btn-sm btn-success" onclick="pagarDesp(${d.id})">✔ Pagar</button>`:'—';
+      prependRow('tb-despesas',`<tr id="row-desp-${d.id}">
+        <td>${esc(d.descricao)}</td>
+        <td><span class="badge badge-blue">${esc(d.categoria)}</span></td>
+        <td style="color:var(--danger)">${fm(d.valor)}</td>
+        <td>${fd(d.data_venc)}</td>
+        <td>${esc(d.fornecedor)||'—'}</td>
+        <td id="st-desp-${d.id}"><span class="badge ${sc}">${esc(d.status)}</span></td>
+        <td>${btn}</td>
+      </tr>`);
+    });
+    setText('cnt-desp',db.despesas.length);
+  }
+
+  // Repasses
+  if(Array.isArray(data.repasses)){
+    data.repasses.forEach(r=>{
+      if(!r.id) r.id=uid();
+      db.repasses.push(r);
+      const adv=db.advogados.find(a=>a.id==r.advogado_id);
+      const proc=db.processos.find(p=>p.id==r.processo_id);
+      const sc=r.status==='Pago'?'badge-green':'badge-yellow';
+      const btn=r.status!=='Pago'?`<button class="btn btn-sm btn-success" onclick="pagarRep(${r.id})">✔ Pagar</button>`:'—';
+      prependRow('tb-repasses',`<tr id="row-rep-${r.id}">
+        <td>${adv?esc(adv.nome):'—'}</td>
+        <td>${proc?esc(proc.numero):'—'}</td>
+        <td>${fm(r.valor)}</td>
+        <td>${fd(r.data)}</td>
+        <td id="st-rep-${r.id}"><span class="badge ${sc}">${esc(r.status)}</span></td>
+        <td>${btn}</td>
+      </tr>`);
+    });
+    setText('cnt-rep',db.repasses.length);
+  }
+
+  // Transferências
+  if(Array.isArray(data.transferencias)){
+    data.transferencias.forEach(t=>{
+      if(!t.id) t.id=uid();
+      db.transferencias.push(t);
+      prependRow('tb-transf',`<tr>
+        <td>${fd(t.data)}</td>
+        <td>${esc(t.origem_nome||t.conta_origem)}</td>
+        <td>${esc(t.destino_nome||t.conta_destino)}</td>
+        <td>${fm(t.valor)}</td>
+        <td>${esc(t.descricao)||'—'}</td>
+      </tr>`);
+    });
+  }
 
   refreshSel();
   renderRecebiveis();
@@ -1198,7 +1384,16 @@ function loadDemo(){
 document.addEventListener('DOMContentLoaded',()=>{
   const t=today();
   document.querySelectorAll('input[type="date"]').forEach(el=>{if(!el.value)el.value=t;});
-  loadDemo();
+
+  // Verifica se as configurações do GitHub foram preenchidas
+  if(GITHUB_USER==='SEU_USUARIO' || GITHUB_REPO==='SEU_REPOSITORIO'){
+    toast('⚠️ Configure GITHUB_USER e GITHUB_REPO no início do script.','info');
+    renderDash(); // renderiza dashboard vazio mesmo assim
+    return;
+  }
+
+  // Busca os dados do GitHub ao iniciar
+  carregarGitHub(false);
 });
 </script>
 </body>
