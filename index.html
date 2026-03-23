@@ -21,6 +21,32 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 ::-webkit-scrollbar{width:6px;height:6px}
 ::-webkit-scrollbar-track{background:var(--bg2)}
 ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* LOGIN */
+#login-screen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;animation:fadeIn .4s ease}
+#login-screen.hidden{display:none}
+.login-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:48px 44px;width:100%;max-width:480px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.login-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold2);margin-bottom:4px}
+.login-sub{font-size:.72rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:32px}
+.login-box h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--text);margin-bottom:6px}
+.login-box p{font-size:.84rem;color:var(--text2);margin-bottom:22px;line-height:1.6}
+.login-field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.login-field label{font-size:.72rem;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;font-weight:500}
+.login-field input{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:11px 14px;color:var(--text);font-family:'DM Mono',monospace;font-size:.82rem;outline:none;width:100%;transition:border-color .15s}
+.login-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,168,76,.1)}
+.login-hint{font-size:.76rem;color:var(--text3);line-height:1.6;margin-bottom:20px;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.15);border-radius:6px;padding:12px 14px}
+.login-hint a{color:var(--gold2);text-decoration:none}
+.login-hint a:hover{text-decoration:underline}
+.login-remember{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:.82rem;color:var(--text2);cursor:pointer}
+.login-remember input[type=checkbox]{width:auto;cursor:pointer;accent-color:var(--gold)}
+.login-btn{width:100%;padding:12px;background:linear-gradient(135deg,var(--gold),#a8822a);color:#0a0c10;border:none;border-radius:6px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s}
+.login-btn:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,168,76,.3)}
+.login-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:none}
+#login-error{color:var(--danger);font-size:.8rem;margin-top:12px;display:none;padding:8px 12px;background:rgba(224,92,92,.08);border-radius:5px;border:1px solid rgba(224,92,92,.2)}
+.user-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.2);border-radius:20px;padding:4px 12px;font-size:.75rem;color:var(--gold2);cursor:pointer;transition:all .18s}
+.user-chip:hover{background:rgba(201,168,76,.2)}
+
+/* LAYOUT */
 #sidebar{width:var(--sidebar-w);min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:100;transition:transform .3s}
 .sidebar-logo{padding:28px 24px 20px;border-bottom:1px solid var(--border)}
 .sidebar-logo .brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--gold2)}
@@ -31,9 +57,9 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .nav-item:hover{background:rgba(201,168,76,.06);color:var(--text)}
 .nav-item.active{background:rgba(201,168,76,.10);color:var(--gold2);border-left-color:var(--gold);font-weight:500}
 .nav-item .icon{font-size:1.05rem;width:20px;text-align:center}
-.sidebar-footer{padding:16px 24px;border-top:1px solid var(--border);font-size:.72rem;color:var(--text3)}
+.sidebar-footer{padding:16px 24px;border-top:1px solid var(--border);font-size:.72rem;color:var(--text3);word-break:break-all}
 #main{margin-left:var(--sidebar-w);flex:1;min-height:100vh;display:flex;flex-direction:column}
-.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 32px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;gap:10px}
 .topbar-title{font-family:'Playfair Display',serif;font-size:1.15rem}
 .badge-time{font-family:'DM Mono',monospace;font-size:.75rem;color:var(--text3);background:var(--bg3);padding:4px 10px;border-radius:4px;border:1px solid var(--border)}
 .hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:6px;border-radius:4px}
@@ -78,11 +104,14 @@ textarea{resize:vertical;min-height:80px}
 .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:6px;font-size:.85rem;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;border:none;transition:all .18s;white-space:nowrap}
 .btn-primary{background:linear-gradient(135deg,var(--gold),#a8822a);color:#0a0c10}
 .btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 4px 16px rgba(201,168,76,.3)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;filter:none}
 .btn-sm{padding:5px 12px;font-size:.78rem}
 .btn-success{background:rgba(76,175,135,.15);color:var(--success);border:1px solid rgba(76,175,135,.3)}
 .btn-success:hover{background:rgba(76,175,135,.25)}
 .btn-outline{background:transparent;color:var(--text2);border:1px solid var(--border2)}
 .btn-outline:hover{border-color:var(--gold);color:var(--gold2)}
+.btn-danger{background:rgba(224,92,92,.15);color:var(--danger);border:1px solid rgba(224,92,92,.3)}
+.btn-danger:hover{background:rgba(224,92,92,.25)}
 .table-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:24px}
 .table-card-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .table-card-header h4{font-size:.9rem;color:var(--text2);font-weight:500}
@@ -114,9 +143,8 @@ tr:hover td{background:rgba(255,255,255,.02)}
 .section-title::after{content:'';flex:1;height:1px;background:var(--border)}
 .spinner{width:12px;height:12px;border:2px solid rgba(201,168,76,.3);border-top-color:var(--gold2);border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:middle}
 @keyframes spin{to{transform:rotate(360deg)}}
-.send-status{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;color:var(--gold2)}
 @media(max-width:900px){
-  #sidebar{transform:translateX(-260px);width:260px}
+  #sidebar{transform:translateX(-260px)}
   #sidebar.open{transform:none}
   #main{margin-left:0}
   .topbar{padding:0 16px}
@@ -128,6 +156,29 @@ tr:hover td{background:rgba(255,255,255,.02)}
 </style>
 </head>
 <body>
+
+<!-- TELA DE LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">⚖ LexFinance</div>
+    <div class="login-sub">Gestão Financeira Jurídica</div>
+    <h2>Acesso ao Sistema</h2>
+    <p>Informe os dados do repositório GitHub onde os arquivos <code style="background:var(--bg3);padding:1px 6px;border-radius:3px;font-size:.82rem">.json</code> estão armazenados.</p>
+    <div class="login-field"><label>Usuário do GitHub *</label><input type="text" id="inp-user" placeholder="ex: meuusuario" autocomplete="off"></div>
+    <div class="login-field"><label>Nome do Repositório *</label><input type="text" id="inp-repo" placeholder="ex: lexfinance-dados" autocomplete="off"></div>
+    <div class="login-field"><label>Branch</label><input type="text" id="inp-branch" placeholder="main" value="main" autocomplete="off"></div>
+    <div class="login-field"><label>Personal Access Token (PAT) *</label><input type="password" id="inp-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off"></div>
+    <div class="login-hint">
+      💡 <strong style="color:var(--gold2)">Como criar o token:</strong><br>
+      GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token.<br>
+      Marque a permissão <strong>repo</strong> (repositório privado) ou <strong>public_repo</strong> (repositório público).<br>
+      <a href="https://github.com/settings/tokens" target="_blank">Abrir configurações do GitHub →</a>
+    </div>
+    <label class="login-remember"><input type="checkbox" id="inp-remember" checked> Lembrar credenciais neste navegador</label>
+    <button class="login-btn" id="login-btn" onclick="fazerLogin()">Entrar no Sistema</button>
+    <div id="login-error">❌ <span id="login-error-msg"></span></div>
+  </div>
+</div>
 
 <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
@@ -149,7 +200,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
     <div class="nav-group-label">Análise</div>
     <div class="nav-item" data-page="relatorios" onclick="navigate('relatorios')"><span class="icon">📈</span> Relatórios</div>
   </div>
-  <div class="sidebar-footer">v2.0 • LexFinance © 2025</div>
+  <div class="sidebar-footer" id="sidebar-footer">v3.0 • LexFinance © 2025</div>
 </nav>
 
 <div id="main">
@@ -158,8 +209,9 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="hamburger" onclick="toggleSidebar()"><span></span><span></span><span></span></div>
       <div class="topbar-title" id="topbar-title">Dashboard Financeiro</div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px">
-      <button class="btn btn-outline btn-sm" onclick="carregarGitHub(false)" title="Recarregar dados do GitHub" style="font-size:.75rem;padding:5px 11px">🔄 Sincronizar</button>
+    <div style="display:flex;align-items:center;gap:10px;flex-shrink:0">
+      <button class="btn btn-outline btn-sm" onclick="sincronizar()">🔄 Sincronizar</button>
+      <div id="user-chip-wrap"></div>
       <div class="badge-time" id="clock">--:--:--</div>
     </div>
   </div>
@@ -188,7 +240,6 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <button class="tab-btn" onclick="openTab('tabs-cad','cad-advogados',this)">⚖ Advogados</button>
       <button class="tab-btn" onclick="openTab('tabs-cad','cad-contas',this)">🏦 Contas Bancárias</button>
     </div>
-
     <div class="tab-pane active" id="cad-clientes">
       <div class="form-card"><h3>Novo Cliente</h3>
         <div class="form-grid">
@@ -199,68 +250,52 @@ tr:hover td{background:rgba(255,255,255,.02)}
           <div class="form-group"><label>Telefone</label><input id="cli-tel" placeholder="(00) 00000-0000"></div>
           <div class="form-group full"><label>Endereço</label><input id="cli-end" placeholder="Rua, número, bairro, cidade - UF"></div>
         </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" onclick="salvarCliente()">💾 Salvar Cliente</button>
-          <span id="st-cli"></span>
-        </div>
+        <div class="form-actions"><button class="btn btn-primary" id="btn-cli" onclick="salvarCliente()">💾 Salvar Cliente</button></div>
       </div>
       <div class="table-card">
         <div class="table-card-header"><h4>Clientes</h4><span id="cnt-cli" class="badge badge-gold">0</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Tipo</th><th>CPF/CNPJ</th><th>Email</th><th>Telefone</th><th>Endereço</th></tr></thead>
-        <tbody id="tb-clientes"><tr class="empty-row"><td colspan="6">Nenhum cliente cadastrado.</td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Tipo</th><th>CPF/CNPJ</th><th>Email</th><th>Telefone</th><th>Endereço</th><th></th></tr></thead>
+        <tbody id="tb-clientes"><tr class="empty-row"><td colspan="7">Nenhum cliente cadastrado.</td></tr></tbody></table></div>
       </div>
     </div>
-
     <div class="tab-pane" id="cad-processos">
       <div class="form-card"><h3>Novo Processo</h3>
         <div class="form-grid">
           <div class="form-group"><label>Número *</label><input id="proc-num" placeholder="0000000-00.0000.0.00.0000"></div>
-          <div class="form-group"><label>Vara *</label><input id="proc-vara" placeholder="1ª Vara Cível - Comarca ..."></div>
+          <div class="form-group"><label>Vara *</label><input id="proc-vara" placeholder="1ª Vara Cível"></div>
           <div class="form-group"><label>Cliente *</label><select id="proc-cli"><option value="">Selecionar</option></select></div>
           <div class="form-group"><label>Valor da Causa (R$)</label><input id="proc-valor" type="number" step="0.01" min="0" placeholder="0,00"></div>
-          <div class="form-group"><label>Natureza *</label><input id="proc-nat" placeholder="Ex: Trabalhista, Cível, Criminal"></div>
-          <div class="form-group"><label>Status *</label>
-            <select id="proc-status"><option value="">Selecionar</option><option value="Em andamento">Em andamento</option><option value="Aguardando">Aguardando</option><option value="Encerrado">Encerrado</option><option value="Suspenso">Suspenso</option></select>
-          </div>
+          <div class="form-group"><label>Natureza *</label><input id="proc-nat" placeholder="Trabalhista, Cível..."></div>
+          <div class="form-group"><label>Status *</label><select id="proc-status"><option value="">Selecionar</option><option>Em andamento</option><option>Aguardando</option><option>Encerrado</option><option>Suspenso</option></select></div>
         </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" onclick="salvarProcesso()">💾 Salvar Processo</button>
-          <span id="st-proc"></span>
-        </div>
-      </div>]
+        <div class="form-actions"><button class="btn btn-primary" id="btn-proc" onclick="salvarProcesso()">💾 Salvar Processo</button></div>
+      </div>
       <div class="table-card">
         <div class="table-card-header"><h4>Processos</h4><span id="cnt-proc" class="badge badge-gold">0</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Número</th><th>Vara</th><th>Cliente</th><th>Natureza</th><th>Valor Causa</th><th>Status</th></tr></thead>
-        <tbody id="tb-processos"><tr class="empty-row"><td colspan="6">Nenhum processo cadastrado.</td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Número</th><th>Vara</th><th>Cliente</th><th>Natureza</th><th>Valor Causa</th><th>Status</th><th></th></tr></thead>
+        <tbody id="tb-processos"><tr class="empty-row"><td colspan="7">Nenhum processo cadastrado.</td></tr></tbody></table></div>
       </div>
     </div>
-
     <div class="tab-pane" id="cad-advogados">
       <div class="form-card"><h3>Novo Advogado / Colaborador</h3>
         <div class="form-grid">
           <div class="form-group"><label>Nome *</label><input id="adv-nome" placeholder="Nome completo"></div>
           <div class="form-group"><label>Email *</label><input id="adv-email" type="email" placeholder="adv@escritorio.com"></div>
           <div class="form-group"><label>Telefone</label><input id="adv-tel" placeholder="(00) 00000-0000"></div>
-          <div class="form-group"><label>Cargo *</label>
-            <select id="adv-cargo"><option value="">Selecionar</option><option>Sócio</option><option>Advogado Associado</option><option>Estagiário</option><option>Paralegal</option><option>Administrador</option></select>
-          </div>
+          <div class="form-group"><label>Cargo *</label><select id="adv-cargo"><option value="">Selecionar</option><option>Sócio</option><option>Advogado Associado</option><option>Estagiário</option><option>Paralegal</option><option>Administrador</option></select></div>
           <div class="form-group"><label>Banco</label><input id="adv-banco" placeholder="Itaú, Bradesco, BB..."></div>
           <div class="form-group"><label>Agência</label><input id="adv-ag" placeholder="0000"></div>
           <div class="form-group"><label>Conta Bancária</label><input id="adv-conta" placeholder="00000-0"></div>
           <div class="form-group"><label>% Participação</label><input id="adv-perc" type="number" min="0" max="100" step="0.01" placeholder="0.00"></div>
         </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" onclick="salvarAdvogado()">💾 Salvar Colaborador</button>
-          <span id="st-adv"></span>
-        </div>
+        <div class="form-actions"><button class="btn btn-primary" id="btn-adv" onclick="salvarAdvogado()">💾 Salvar Colaborador</button></div>
       </div>
       <div class="table-card">
         <div class="table-card-header"><h4>Colaboradores</h4><span id="cnt-adv" class="badge badge-gold">0</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Cargo</th><th>Email</th><th>Banco</th><th>Conta</th><th>% Part.</th></tr></thead>
-        <tbody id="tb-advogados"><tr class="empty-row"><td colspan="6">Nenhum colaborador cadastrado.</td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Cargo</th><th>Email</th><th>Banco</th><th>Conta</th><th>% Part.</th><th></th></tr></thead>
+        <tbody id="tb-advogados"><tr class="empty-row"><td colspan="7">Nenhum colaborador cadastrado.</td></tr></tbody></table></div>
       </div>
     </div>
-
     <div class="tab-pane" id="cad-contas">
       <div class="form-card"><h3>Nova Conta Bancária</h3>
         <div class="form-grid">
@@ -270,15 +305,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
           <div class="form-group"><label>Saldo Inicial (R$) *</label><input id="cta-saldo" type="number" step="0.01" placeholder="0,00"></div>
           <div class="form-group full"><label>Descrição</label><input id="cta-desc" placeholder="Ex: Conta principal, reserva..."></div>
         </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" onclick="salvarConta()">💾 Salvar Conta</button>
-          <span id="st-cta"></span>
-        </div>
+        <div class="form-actions"><button class="btn btn-primary" id="btn-cta" onclick="salvarConta()">💾 Salvar Conta</button></div>
       </div>
       <div class="table-card">
         <div class="table-card-header"><h4>Contas Bancárias</h4><span id="cnt-cta" class="badge badge-gold">0</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Banco</th><th>Agência</th><th>Conta</th><th>Saldo Inicial</th><th>Saldo Atual</th><th>Descrição</th></tr></thead>
-        <tbody id="tb-contas"><tr class="empty-row"><td colspan="6">Nenhuma conta cadastrada.</td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Banco</th><th>Agência</th><th>Conta</th><th>Saldo Inicial</th><th>Saldo Atual</th><th>Descrição</th><th></th></tr></thead>
+        <tbody id="tb-contas"><tr class="empty-row"><td colspan="7">Nenhuma conta cadastrada.</td></tr></tbody></table></div>
       </div>
     </div>
   </div>
@@ -290,25 +322,19 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <div class="form-grid">
         <div class="form-group"><label>Cliente *</label><select id="rec-cli"><option value="">Selecionar</option></select></div>
         <div class="form-group"><label>Processo</label><select id="rec-proc"><option value="">Nenhum</option></select></div>
-        <div class="form-group"><label>Tipo *</label>
-          <select id="rec-tipo"><option value="">Selecionar</option><option>Contratual</option><option>Sucumbência</option><option>Êxito</option><option>Consultoria</option></select>
-        </div>
+        <div class="form-group"><label>Tipo *</label><select id="rec-tipo"><option value="">Selecionar</option><option>Contratual</option><option>Sucumbência</option><option>Êxito</option><option>Consultoria</option></select></div>
         <div class="form-group"><label>Valor Total (R$) *</label><input id="rec-valor" type="number" step="0.01" min="0.01" placeholder="0,00"></div>
         <div class="form-group"><label>Número de Parcelas *</label><input id="rec-parc" type="number" min="1" max="60" value="1"></div>
         <div class="form-group"><label>1ª Data de Vencimento *</label><input id="rec-data" type="date"></div>
-        <div class="form-group"><label>% de Êxito (se aplicável)</label><input id="rec-exito" type="number" step="0.01" min="0" max="100" placeholder="0.00"></div>
+        <div class="form-group"><label>% de Êxito</label><input id="rec-exito" type="number" step="0.01" min="0" max="100" placeholder="0.00"></div>
         <div class="form-group"><label>Descrição</label><input id="rec-desc" placeholder="Observações"></div>
       </div>
-      <div class="form-actions">
-        <button class="btn btn-primary" onclick="salvarRecebiveis()">➕ Registrar Recebível</button>
-        <span id="st-rec"></span>
-      </div>
+      <div class="form-actions"><button class="btn btn-primary" id="btn-rec" onclick="salvarRecebiveis()">➕ Registrar Recebível</button></div>
     </div>
     <div class="table-card">
       <div class="table-card-header"><h4>Recebíveis</h4><span id="cnt-rec" class="badge badge-gold">0</span></div>
-      <div class="table-wrap"><table><thead><tr>
-        <th>Cliente</th><th>Processo</th><th>Tipo</th><th>Valor</th><th>Parcela</th><th>Vencimento</th><th>Status</th><th>Ações</th>
-      </tr></thead><tbody id="tb-recebiveis"><tr class="empty-row"><td colspan="8">Nenhum recebível cadastrado.</td></tr></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Processo</th><th>Tipo</th><th>Valor</th><th>Parcela</th><th>Vencimento</th><th>Status</th><th>Ações</th></tr></thead>
+      <tbody id="tb-recebiveis"><tr class="empty-row"><td colspan="8">Nenhum recebível cadastrado.</td></tr></tbody></table></div>
     </div>
   </div>
 
@@ -319,32 +345,24 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <button class="tab-btn active" onclick="openTab('tabs-pagar','pag-despesas',this)">📋 Despesas</button>
       <button class="tab-btn" onclick="openTab('tabs-pagar','pag-repasses',this)">👥 Repasses</button>
     </div>
-
     <div class="tab-pane active" id="pag-despesas">
       <div class="form-card"><h3>Registrar Despesa</h3>
         <div class="form-grid">
           <div class="form-group"><label>Descrição *</label><input id="desp-desc" placeholder="Descrição da despesa"></div>
-          <div class="form-group"><label>Categoria *</label>
-            <select id="desp-cat"><option value="">Selecionar</option><option>Aluguel</option><option>Salários</option><option>Custas Judiciais</option><option>Serviços de TI</option><option>Marketing</option><option>Material de Escritório</option><option>Impostos</option><option>Contabilidade</option><option>Outros</option></select>
-          </div>
+          <div class="form-group"><label>Categoria *</label><select id="desp-cat"><option value="">Selecionar</option><option>Aluguel</option><option>Salários</option><option>Custas Judiciais</option><option>Serviços de TI</option><option>Marketing</option><option>Material de Escritório</option><option>Impostos</option><option>Contabilidade</option><option>Outros</option></select></div>
           <div class="form-group"><label>Valor (R$) *</label><input id="desp-valor" type="number" step="0.01" min="0.01" placeholder="0,00"></div>
           <div class="form-group"><label>Data de Vencimento *</label><input id="desp-data" type="date"></div>
           <div class="form-group"><label>Fornecedor</label><input id="desp-forn" placeholder="Nome do fornecedor"></div>
           <div class="form-group"><label>Processo Vinculado</label><select id="desp-proc"><option value="">Nenhum</option></select></div>
         </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" onclick="salvarDespesa()">💾 Registrar Despesa</button>
-          <span id="st-desp"></span>
-        </div>
+        <div class="form-actions"><button class="btn btn-primary" id="btn-desp" onclick="salvarDespesa()">💾 Registrar Despesa</button></div>
       </div>
       <div class="table-card">
         <div class="table-card-header"><h4>Despesas</h4><span id="cnt-desp" class="badge badge-gold">0</span></div>
-        <div class="table-wrap"><table><thead><tr>
-          <th>Descrição</th><th>Categoria</th><th>Valor</th><th>Vencimento</th><th>Fornecedor</th><th>Status</th><th>Ações</th>
-        </tr></thead><tbody id="tb-despesas"><tr class="empty-row"><td colspan="7">Nenhuma despesa registrada.</td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Valor</th><th>Vencimento</th><th>Fornecedor</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="tb-despesas"><tr class="empty-row"><td colspan="7">Nenhuma despesa registrada.</td></tr></tbody></table></div>
       </div>
     </div>
-
     <div class="tab-pane" id="pag-repasses">
       <div class="form-card"><h3>Registrar Repasse a Colaborador</h3>
         <div class="form-grid">
@@ -354,16 +372,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
           <div class="form-group"><label>Data *</label><input id="rep-data" type="date"></div>
           <div class="form-group full"><label>Observações</label><input id="rep-obs" placeholder="Detalhes do repasse"></div>
         </div>
-        <div class="form-actions">
-          <button class="btn btn-primary" onclick="salvarRepasse()">💾 Registrar Repasse</button>
-          <span id="st-rep"></span>
-        </div>
+        <div class="form-actions"><button class="btn btn-primary" id="btn-rep" onclick="salvarRepasse()">💾 Registrar Repasse</button></div>
       </div>
       <div class="table-card">
         <div class="table-card-header"><h4>Repasses</h4><span id="cnt-rep" class="badge badge-gold">0</span></div>
-        <div class="table-wrap"><table><thead><tr>
-          <th>Colaborador</th><th>Processo</th><th>Valor</th><th>Data</th><th>Status</th><th>Ações</th>
-        </tr></thead><tbody id="tb-repasses"><tr class="empty-row"><td colspan="6">Nenhum repasse registrado.</td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Colaborador</th><th>Processo</th><th>Valor</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="tb-repasses"><tr class="empty-row"><td colspan="6">Nenhum repasse registrado.</td></tr></tbody></table></div>
       </div>
     </div>
   </div>
@@ -381,16 +395,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
         <div class="form-group"><label>Data *</label><input id="transf-data" type="date"></div>
         <div class="form-group full"><label>Descrição</label><input id="transf-desc" placeholder="Motivo da transferência"></div>
       </div>
-      <div class="form-actions">
-        <button class="btn btn-primary" onclick="salvarTransferencia()">🔄 Registrar Transferência</button>
-        <span id="st-transf"></span>
-      </div>
+      <div class="form-actions"><button class="btn btn-primary" id="btn-transf" onclick="salvarTransferencia()">🔄 Registrar Transferência</button></div>
     </div>
     <div class="table-card">
       <div class="table-card-header"><h4>Histórico de Transferências</h4></div>
-      <div class="table-wrap"><table><thead><tr>
-        <th>Data</th><th>Origem</th><th>Destino</th><th>Valor</th><th>Descrição</th>
-      </tr></thead><tbody id="tb-transf"><tr class="empty-row"><td colspan="5">Nenhuma transferência registrada.</td></tr></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Data</th><th>Origem</th><th>Destino</th><th>Valor</th><th>Descrição</th></tr></thead>
+      <tbody id="tb-transf"><tr class="empty-row"><td colspan="5">Nenhuma transferência registrada.</td></tr></tbody></table></div>
     </div>
   </div>
 
@@ -427,7 +437,6 @@ tr:hover td{background:rgba(255,255,255,.02)}
       <button class="tab-btn" onclick="openTab('tabs-rel','rel-fluxo',this);renderFluxoProj()">📉 Fluxo Projetado</button>
       <button class="tab-btn" onclick="openTab('tabs-rel','rel-inadimp',this);renderInadimp()">⚠ Inadimplência</button>
     </div>
-
     <div class="tab-pane active" id="rel-dre">
       <div class="cards-grid">
         <div class="card green"><div class="card-label">Total Receitas</div><div class="card-value pos" id="rel-rec">R$ 0,00</div><div class="card-sub">Mês atual (recebidos)</div></div>
@@ -436,14 +445,12 @@ tr:hover td{background:rgba(255,255,255,.02)}
       </div>
       <div class="chart-wrap"><h4>Receitas × Despesas por Categoria</h4><canvas id="c-dre"></canvas></div>
     </div>
-
     <div class="tab-pane" id="rel-fluxo">
       <div class="chart-wrap"><h4>Fluxo Projetado — Próximos 30 Dias</h4><canvas id="c-fluxo-proj"></canvas></div>
       <div class="table-card"><div class="table-card-header"><h4>Lançamentos Futuros</h4></div>
       <div class="table-wrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Valor</th></tr></thead>
       <tbody id="tb-fluxo-proj"><tr class="empty-row"><td colspan="4">Nenhum lançamento futuro.</td></tr></tbody></table></div></div>
     </div>
-
     <div class="tab-pane" id="rel-inadimp">
       <div class="card red" style="max-width:280px;margin-bottom:20px">
         <div class="card-label">Total Inadimplente</div>
@@ -451,237 +458,219 @@ tr:hover td{background:rgba(255,255,255,.02)}
         <div class="card-sub">Vencidos e não pagos</div>
       </div>
       <div class="table-card"><div class="table-card-header"><h4>Recebíveis em Atraso</h4></div>
-      <div class="table-wrap"><table><thead><tr>
-        <th>Cliente</th><th>Processo</th><th>Tipo</th><th>Valor</th><th>Vencimento</th><th>Atraso</th>
-      </tr></thead><tbody id="tb-inadimp"><tr class="empty-row"><td colspan="6">Sem atrasos. ✅</td></tr></tbody></table></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Processo</th><th>Tipo</th><th>Valor</th><th>Vencimento</th><th>Atraso</th></tr></thead>
+      <tbody id="tb-inadimp"><tr class="empty-row"><td colspan="6">Sem atrasos. ✅</td></tr></tbody></table></div></div>
     </div>
   </div>
 
-</div><!-- /main -->
+</div>
 <div id="toast-wrap"></div>
 
 <script>
 'use strict';
+/* ══════════════════════════════════════════════════════════════
+   LEXFINANCE v3.0 — GitHub API como banco de dados compartilhado
+   Cada alteração grava diretamente nos arquivos .json do
+   repositório via GitHub REST API (sem n8n, sem servidor).
+   Todos os colaboradores veem os mesmos dados em tempo real.
+══════════════════════════════════════════════════════════════ */
 
-/* ══════ CONFIG ══════
-   ┌─────────────────────────────────────────────────────────────┐
-   │  PREENCHA AQUI COM SEUS DADOS ANTES DE USAR                │
-   │                                                             │
-   │  GITHUB_USER  → seu usuário no GitHub                      │
-   │  GITHUB_REPO  → nome do repositório (deve ser público)     │
-   │  GITHUB_BRANCH→ branch onde os JSONs estão (ex: "main")    │
-   │  WEBHOOK      → URL completa do seu Webhook no n8n         │
-   └─────────────────────────────────────────────────────────────┘ */
-const GITHUB_USER   = 'SEU_USUARIO';
-const GITHUB_REPO   = 'SEU_REPOSITORIO';
-const GITHUB_BRANCH = 'main';
-const WEBHOOK       = 'https://tyrannisingly-mesorrhine-anaya.ngrok-free.dev/webhook-test/finaceiro';
+/* Credenciais GitHub (preenchidas após login) */
+let GH = { user:'', repo:'', branch:'main', token:'' };
 
-/* URLs dos arquivos JSON no GitHub (raw) */
-const GH_RAW = (arquivo) =>
-  `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/${GITHUB_BRANCH}/${arquivo}`;
+/* SHA atual de cada arquivo — obrigatório para o PUT da API */
+const SHA = {};
 
-const GITHUB_FILES = {
-  db         : 'db.json',
-  processos  : 'processos.json',
-  repasses   : 'repasses.json',
-  extrato    : 'extrato.json',
-};
-
-/* ══════ DB ══════ */
+/* Banco de dados em memória */
 const db = {
   clientes:[], processos:[], advogados:[],
   contas:[], recebiveis:[], despesas:[], repasses:[], transferencias:[]
 };
-let _uid = 100;
-const uid = () => ++_uid;
 
-/* ══════ RELÓGIO ══════ */
-setInterval(()=>{
-  const el=document.getElementById('clock');
-  if(el) el.textContent=new Date().toLocaleTimeString('pt-BR');
-},1000);
+/* IDs únicos: usa timestamp + random para evitar colisões entre usuários */
+const uid = () => Date.now() * 1000 + Math.floor(Math.random() * 1000);
 
-/* ══════ NAVEGAÇÃO ══════ */
-const LABELS={dashboard:'Dashboard Financeiro',cadastros:'Cadastros',receber:'Contas a Receber',
-  pagar:'Contas a Pagar',tesouraria:'Fluxo de Caixa & Tesouraria',conciliacao:'Conciliação Bancária',relatorios:'Relatórios'};
+/* ── Relógio ── */
+setInterval(()=>{ const e=g('clock'); if(e) e.textContent=new Date().toLocaleTimeString('pt-BR'); },1000);
 
-function navigate(page){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  document.getElementById('page-'+page).classList.add('active');
-  const ni=document.querySelector(`.nav-item[data-page="${page}"]`);
-  if(ni) ni.classList.add('active');
-  const tt=document.getElementById('topbar-title');
-  if(tt) tt.textContent=LABELS[page]||page;
-  closeSidebar();
-  if(page==='receber')    {refreshSel();renderRecebiveis();}
-  if(page==='pagar')      {refreshSel();}
-  if(page==='tesouraria') {refreshSel();renderTes();}
-  if(page==='conciliacao'){refreshSel();}
-  if(page==='dashboard')  {renderDash();}
-  if(page==='relatorios') {renderDRE();}
-}
+/* ── Helpers ── */
+const g   = id => document.getElementById(id);
+const gv  = id => (g(id)||{}).value||'';
+const esc = s  => s==null?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const fm  = v  => 'R$ '+(parseFloat(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fd  = s  => { if(!s)return '—'; const p=s.split('-'); return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:s; };
+const today    = () => new Date().toISOString().split('T')[0];
+const cliName  = id => { const c=db.clientes.find(x=>x.id==id);  return c?esc(c.nome):'—'; };
+const advName  = id => { const a=db.advogados.find(x=>x.id==id); return a?esc(a.nome):'—'; };
+const procNum  = id => { const p=db.processos.find(x=>x.id==id); return p?esc(p.numero):'—'; };
+const setText  = (id,v) => { const e=g(id); if(e) e.textContent=v; };
+const parseMes = ds => ds?parseInt(ds.split('-')[1])-1:-1;
+const parseAno = ds => ds?parseInt(ds.split('-')[0]):-1;
 
-/* ══════ TABS ══════ */
-// tabsBarId = ID da .tabs-bar, paneId = ID do .tab-pane alvo, btn = element clicado
-function openTab(tabsBarId, paneId, btn){
-  // Desativa apenas os botões desta tabs-bar
-  document.getElementById(tabsBarId).querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  // Desativa panes no page pai
-  const page=btn.closest('.page');
-  if(page) page.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
-  const pane=document.getElementById(paneId);
-  if(pane) pane.classList.add('active');
-}
-
-/* ══════ SIDEBAR ══════ */
-function toggleSidebar(){
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('overlay').classList.toggle('active');
-}
-function closeSidebar(){
-  document.getElementById('sidebar').classList.remove('open');
-  document.getElementById('overlay').classList.remove('active');
-}
-
-/* ══════ TOAST ══════ */
 function toast(msg,type='success'){
   const icons={success:'✅',error:'❌',info:'ℹ️'};
   const el=document.createElement('div');
   el.className=`toast toast-${type}`;
   el.innerHTML=`${icons[type]||'•'} ${msg}`;
-  document.getElementById('toast-wrap').appendChild(el);
+  g('toast-wrap').appendChild(el);
   setTimeout(()=>el.remove(),4500);
 }
 
-/* ══════ WEBHOOK ══════
-   Envia JSON com { acao, timestamp, dados } para o n8n.
-   Após envio bem-sucedido aguarda 2 s e recarrega dados do GitHub. */
-async function wh(acao, dados){
-  try{
-    const r=await fetch(WEBHOOK,{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({acao,timestamp:new Date().toISOString(),dados})
-    });
-    if(r.ok){
-      toast(`✅ Enviado: ${acao}`,'success');
-      // Aguarda o n8n processar e então recarrega os dados do GitHub
-      setTimeout(()=>carregarGitHub(true), 2000);
-    } else {
-      toast(`Webhook HTTP ${r.status}. Verifique o n8n.`,'info');
-    }
-  }catch(e){
-    toast('Webhook indisponível — dado salvo localmente.','info');
-  }
+function setBusy(id,sim,label){
+  const b=g(id); if(!b)return;
+  b.disabled=sim;
+  b.innerHTML=sim?'<span class="spinner"></span> Salvando...':label;
 }
 
-/* ══════ CARGA DO GITHUB ══════
-   Lê os 4 arquivos JSON do repositório GitHub e popula o db.
-   Quando silencioso=true não exibe toast de "Carregando...". */
-async function carregarGitHub(silencioso=false){
-  if(!silencioso) toast('🔄 Sincronizando com GitHub...','info');
-
-  // Limpa o db para evitar duplicatas no reload
-  Object.keys(db).forEach(k=>{ db[k]=[]; });
-  // Limpa tabelas visuais
-  ['tb-clientes','tb-processos','tb-advogados','tb-contas',
-   'tb-recebiveis','tb-despesas','tb-repasses','tb-transf'].forEach(id=>{
+function req(ids){
+  for(const id of ids){
     const el=g(id);
-    if(el) el.innerHTML='<tr class="empty-row"><td colspan="99">Carregando...</td></tr>';
-  });
-
-  try{
-    // Busca os 4 arquivos em paralelo (com cache-bust para sempre pegar a versão mais nova)
-    const bust = '?t='+Date.now();
-    const [resDb, resProc, resRep, resExt] = await Promise.allSettled([
-      fetch(GH_RAW(GITHUB_FILES.db)      + bust),
-      fetch(GH_RAW(GITHUB_FILES.processos) + bust),
-      fetch(GH_RAW(GITHUB_FILES.repasses)  + bust),
-      fetch(GH_RAW(GITHUB_FILES.extrato)   + bust),
-    ]);
-
-    // Helper: parse seguro
-    const parseJSON = async (res) => {
-      if(res.status==='fulfilled' && res.value.ok){
-        try{ return await res.value.json(); }catch(e){ return null; }
-      }
-      return null;
-    };
-
-    const dataDb   = await parseJSON(resDb);
-    const dataProc = await parseJSON(resProc);
-    const dataRep  = await parseJSON(resRep);
-    const dataExt  = await parseJSON(resExt);
-
-    // Mescla os dados: db.json pode conter qualquer chave do objeto db
-    // Os outros arquivos são arrays com chave implícita
-    const merged = {};
-    if(dataDb   && typeof dataDb==='object' && !Array.isArray(dataDb))   Object.assign(merged, dataDb);
-    if(dataProc && Array.isArray(dataProc))  merged.processos   = [...(merged.processos||[]), ...dataProc];
-    if(dataProc && typeof dataProc==='object' && !Array.isArray(dataProc)) Object.assign(merged, dataProc);
-    if(dataRep  && Array.isArray(dataRep))   merged.repasses    = [...(merged.repasses||[]),  ...dataRep];
-    if(dataRep  && typeof dataRep==='object' && !Array.isArray(dataRep))  Object.assign(merged, dataRep);
-    if(dataExt  && Array.isArray(dataExt))   merged.extrato     = dataExt;
-    if(dataExt  && typeof dataExt==='object' && !Array.isArray(dataExt))  Object.assign(merged, dataExt);
-
-    // Carrega os dados mesclados via loadFromJSON
-    loadFromJSON(merged);
-
-    if(silencioso) toast('🔄 Dados atualizados.','info');
-    else toast('✅ Dados carregados do GitHub.','success');
-
-  }catch(e){
-    toast('❌ Erro ao buscar dados do GitHub: '+e.message,'error');
-    // Limpa o "Carregando..." das tabelas
-    ['tb-clientes','tb-processos','tb-advogados','tb-contas',
-     'tb-recebiveis','tb-despesas','tb-repasses','tb-transf'].forEach(id=>{
-      const el=g(id);
-      if(el) el.innerHTML='<tr class="empty-row"><td colspan="99">Erro ao carregar dados.</td></tr>';
-    });
+    if(!el||!el.value.trim()){toast('Preencha todos os campos obrigatórios (*)','error');el&&el.focus();return false;}
   }
-}
-
-/* ══════ HELPERS ══════ */
-function g(id){return document.getElementById(id);}
-function gv(id){return (g(id)||{}).value||'';}
-function esc(s){return s==null?'':String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function fm(v){return 'R$ '+(parseFloat(v)||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function fd(s){if(!s)return '—';const p=s.split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:s;}
-function today(){return new Date().toISOString().split('T')[0];}
-function cliName(id){const c=db.clientes.find(x=>x.id==id);return c?esc(c.nome):'—';}
-function advName(id){const a=db.advogados.find(x=>x.id==id);return a?esc(a.nome):'—';}
-function procNum(id){const p=db.processos.find(x=>x.id==id);return p?esc(p.numero):'—';}
-function setText(id,v){const el=g(id);if(el)el.textContent=v;}
-
-function showSending(elId){const el=g(elId);if(el)el.innerHTML='<span class="send-status"><span class="spinner"></span> Enviando...</span>';}
-function hideSending(elId){const el=g(elId);if(el)el.innerHTML='';}
-
-function rmEmpty(tbodyId){const tb=g(tbodyId);if(tb){const e=tb.querySelector('.empty-row');if(e)e.remove();}}
-function prependRow(tbodyId,html){
-  rmEmpty(tbodyId);
-  const tb=g(tbodyId);
-  if(!tb)return;
-  const tmp=document.createElement('tbody');
-  tmp.innerHTML=html;
-  tb.insertBefore(tmp.firstChild,tb.firstChild);
-}
-
-function req(ids,label){
-  for(const id of ids){const el=g(id);if(!el||!el.value.trim()){toast(`Campo obrigatório: ${label||id}`,'error');if(el)el.focus();return false;}}
   return true;
 }
 
-/* ══════ REFRESH SELECTS ══════ */
+/* ── Navegação ── */
+const LABELS={dashboard:'Dashboard Financeiro',cadastros:'Cadastros',receber:'Contas a Receber',pagar:'Contas a Pagar',tesouraria:'Fluxo de Caixa & Tesouraria',conciliacao:'Conciliação Bancária',relatorios:'Relatórios'};
+function navigate(pg){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  g('page-'+pg).classList.add('active');
+  const ni=document.querySelector(`.nav-item[data-page="${pg}"]`); if(ni)ni.classList.add('active');
+  const tt=g('topbar-title'); if(tt)tt.textContent=LABELS[pg]||pg;
+  closeSidebar();
+  if(pg==='receber')    {refreshSel();renderRecebiveis();}
+  if(pg==='pagar')      refreshSel();
+  if(pg==='tesouraria') {refreshSel();renderTes();}
+  if(pg==='conciliacao')refreshSel();
+  if(pg==='dashboard')  renderDash();
+  if(pg==='relatorios') renderDRE();
+}
+function openTab(barId,paneId,btn){
+  g(barId).querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const pg=btn.closest('.page'); if(pg)pg.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  const pn=g(paneId); if(pn)pn.classList.add('active');
+}
+function toggleSidebar(){g('sidebar').classList.toggle('open');g('overlay').classList.toggle('active');}
+function closeSidebar(){g('sidebar').classList.remove('open');g('overlay').classList.remove('active');}
+
+/* ══════════════════════════════════
+   GITHUB API
+══════════════════════════════════ */
+function ghHeaders(){
+  return {'Authorization':`token ${GH.token}`,'Accept':'application/vnd.github+json','Content-Type':'application/json','X-GitHub-Api-Version':'2022-11-28'};
+}
+function ghUrl(file){ return `https://api.github.com/repos/${GH.user}/${GH.repo}/contents/${file}`; }
+
+/* Lê um arquivo do GitHub — retorna {content, sha} */
+async function ghGet(file){
+  const res=await fetch(ghUrl(file)+'?ref='+GH.branch,{headers:ghHeaders()});
+  if(res.status===404) return {content:null,sha:null};
+  if(!res.ok) throw new Error(`GET ${file}: HTTP ${res.status}`);
+  const j=await res.json();
+  SHA[file]=j.sha;
+  const txt=decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))));
+  try{return {content:JSON.parse(txt),sha:j.sha};}catch(e){return {content:null,sha:j.sha};}
+}
+
+/* Grava um arquivo no GitHub */
+async function ghPut(file,dados){
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(dados,null,2))));
+  const body={message:`LexFinance: atualiza ${file}`,content,branch:GH.branch};
+  if(SHA[file]) body.sha=SHA[file];
+  const res=await fetch(ghUrl(file),{method:'PUT',headers:ghHeaders(),body:JSON.stringify(body)});
+  if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.message||`HTTP ${res.status}`);}
+  const j=await res.json();
+  SHA[file]=j.content.sha; // atualiza SHA
+}
+
+/* Salva db.json (contas + despesas + transferencias) */
+async function salvarDbJson(){
+  await ghPut('db.json',{contas:db.contas,despesas:db.despesas,transferencias:db.transferencias,atualizado_em:new Date().toISOString()});
+}
+
+/* ══════════════════════════════════
+   CARREGAR DADOS DO GITHUB
+══════════════════════════════════ */
+async function sincronizar(silencioso=false){
+  if(!GH.token){return;}
+  if(!silencioso) toast('🔄 Sincronizando com GitHub...','info');
+  try{
+    const [rCli,rProc,rAdv,rRep,rExt,rDb]=await Promise.all([
+      ghGet('clientes.json'),ghGet('processos.json'),ghGet('advogados.json'),
+      ghGet('repasses.json'),ghGet('extrato.json'),ghGet('db.json')
+    ]);
+    db.clientes  =Array.isArray(rCli.content)?rCli.content:[];
+    db.processos =Array.isArray(rProc.content)?rProc.content:[];
+    db.advogados =Array.isArray(rAdv.content)?rAdv.content:[];
+    db.repasses  =Array.isArray(rRep.content)?rRep.content:[];
+    db.recebiveis=Array.isArray(rExt.content)?rExt.content:[];
+    const dbo=rDb.content;
+    if(dbo&&typeof dbo==='object'&&!Array.isArray(dbo)){
+      db.contas        =Array.isArray(dbo.contas)?dbo.contas:[];
+      db.despesas      =Array.isArray(dbo.despesas)?dbo.despesas:[];
+      db.transferencias=Array.isArray(dbo.transferencias)?dbo.transferencias:[];
+    } else { db.contas=[];db.despesas=[];db.transferencias=[]; }
+    renderizarTudo();
+    if(!silencioso) toast('✅ Dados sincronizados!','success');
+  }catch(e){
+    toast('❌ Erro ao sincronizar: '+e.message,'error');
+    console.error(e);
+  }
+}
+
+/* ══════════════════════════════════
+   LOGIN
+══════════════════════════════════ */
+async function fazerLogin(){
+  const user=gv('inp-user').trim(),repo=gv('inp-repo').trim(),branch=gv('inp-branch').trim()||'main',token=gv('inp-token').trim();
+  if(!user||!repo||!token){erroLogin('Preencha usuário, repositório e token.');return;}
+  const btn=g('login-btn'); btn.disabled=true; btn.textContent='Verificando...';
+  try{
+    const res=await fetch(`https://api.github.com/repos/${user}/${repo}/contents/clientes.json?ref=${branch}`,
+      {headers:{'Authorization':`token ${token}`,'Accept':'application/vnd.github+json'}});
+    if(res.status===401){erroLogin('Token inválido ou sem permissão.');btn.disabled=false;btn.textContent='Entrar no Sistema';return;}
+    if(res.status===404){erroLogin('Repositório ou arquivo "clientes.json" não encontrado. Verifique o usuário, repositório e branch.');btn.disabled=false;btn.textContent='Entrar no Sistema';return;}
+    if(!res.ok){erroLogin(`Erro HTTP ${res.status}.`);btn.disabled=false;btn.textContent='Entrar no Sistema';return;}
+    // OK
+    GH={user,repo,branch,token};
+    if(g('inp-remember').checked){
+      localStorage.setItem('lf_user',user);localStorage.setItem('lf_repo',repo);
+      localStorage.setItem('lf_branch',branch);localStorage.setItem('lf_token',token);
+    }
+    g('login-screen').classList.add('hidden');
+    g('user-chip-wrap').innerHTML=`<span class="user-chip" onclick="sair()" title="Clique para sair">👤 ${esc(user)} ✕</span>`;
+    g('sidebar-footer').textContent=`v3.0 • ${user}/${repo}`;
+    await sincronizar(false);
+  }catch(e){erroLogin('Erro de conexão: '+e.message);g('login-btn').disabled=false;g('login-btn').textContent='Entrar no Sistema';}
+}
+function erroLogin(msg){
+  g('login-error-msg').textContent=msg;
+  g('login-error').style.display='block';
+}
+function sair(){
+  if(!confirm('Sair do sistema?'))return;
+  GH={user:'',repo:'',branch:'main',token:''};
+  Object.keys(db).forEach(k=>{db[k]=[];});
+  g('login-screen').classList.remove('hidden');
+  g('user-chip-wrap').innerHTML='';
+}
+function preencherCredenciaisSalvas(){
+  const u=localStorage.getItem('lf_user'),r=localStorage.getItem('lf_repo'),b=localStorage.getItem('lf_branch'),t=localStorage.getItem('lf_token');
+  if(u) g('inp-user').value=u;
+  if(r) g('inp-repo').value=r;
+  if(b) g('inp-branch').value=b;
+  if(t) g('inp-token').value=t;
+}
+
+/* ── Selects ── */
 function refreshSel(){
   const cliO=db.clientes.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('');
   const procO=db.processos.map(p=>`<option value="${p.id}">${esc(p.numero)}</option>`).join('');
   const advO=db.advogados.map(a=>`<option value="${a.id}">${esc(a.nome)}</option>`).join('');
   const ctaO=db.contas.map(c=>`<option value="${c.id}">${esc(c.banco)} — ${esc(c.numero_conta)}</option>`).join('');
-
-  function s(id,pre,opts){const el=g(id);if(el)el.innerHTML=pre+opts;}
+  const s=(id,pre,o)=>{const el=g(id);if(el)el.innerHTML=pre+o;};
   s('proc-cli','<option value="">Selecionar</option>',cliO);
   s('rec-cli','<option value="">Selecionar</option>',cliO);
   s('rec-proc','<option value="">Nenhum</option>',procO);
@@ -693,311 +682,296 @@ function refreshSel(){
   s('concil-cta','<option value="">Selecionar</option>',ctaO);
 }
 
-/* ══════════════════════════════════
-   CADASTRO — CLIENTES
-══════════════════════════════════ */
-function salvarCliente(){
-  if(!req(['cli-nome','cli-tipo','cli-cpf','cli-email'],'campos obrigatórios')) return;
-  const d={
-    id:uid(),
-    nome:gv('cli-nome'), tipo:gv('cli-tipo'), cpf_cnpj:gv('cli-cpf'),
-    email:gv('cli-email'), telefone:gv('cli-tel'), endereco:gv('cli-end')
-  };
-  db.clientes.push(d);
-  prependRow('tb-clientes',`<tr>
-    <td>${esc(d.nome)}</td>
-    <td><span class="badge ${d.tipo==='PF'?'badge-blue':'badge-gold'}">${d.tipo}</span></td>
-    <td style="font-family:'DM Mono',monospace;font-size:.8rem">${esc(d.cpf_cnpj)}</td>
-    <td>${esc(d.email)}</td><td>${esc(d.telefone)||'—'}</td><td>${esc(d.endereco)||'—'}</td>
-  </tr>`);
+/* ── Renderização das tabelas ── */
+function renderTabelaClientes(){
+  const tb=g('tb-clientes');if(!tb)return;
+  if(!db.clientes.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">Nenhum cliente cadastrado.</td></tr>';setText('cnt-cli',0);return;}
+  tb.innerHTML=db.clientes.map(c=>`<tr>
+    <td>${esc(c.nome)}</td>
+    <td><span class="badge ${c.tipo==='PF'?'badge-blue':'badge-gold'}">${esc(c.tipo)}</span></td>
+    <td style="font-family:'DM Mono',monospace;font-size:.8rem">${esc(c.cpf_cnpj)}</td>
+    <td>${esc(c.email)||'—'}</td><td>${esc(c.telefone)||'—'}</td><td>${esc(c.endereco)||'—'}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="excluirItem('clientes','clientes.json',${c.id},'cliente')">🗑</button></td>
+  </tr>`).join('');
   setText('cnt-cli',db.clientes.length);
-  showSending('st-cli');
-  wh('criar_cliente',d).finally(()=>hideSending('st-cli'));
-  ['cli-nome','cli-tipo','cli-cpf','cli-email','cli-tel','cli-end'].forEach(id=>{const el=g(id);if(el)el.value='';});
-  refreshSel();
-  toast('Cliente salvo!','success');
 }
-
-/* ══════════════════════════════════
-   CADASTRO — PROCESSOS
-══════════════════════════════════ */
-function salvarProcesso(){
-  if(!req(['proc-num','proc-vara','proc-cli','proc-nat','proc-status'],'campos obrigatórios')) return;
-  const d={
-    id:uid(),
-    numero:gv('proc-num'), vara:gv('proc-vara'), cliente_id:gv('proc-cli'),
-    valor_causa:gv('proc-valor'), natureza:gv('proc-nat'), status:gv('proc-status')
-  };
-  db.processos.push(d);
-  const cli=db.clientes.find(c=>c.id==d.cliente_id);
-  const sc={'Em andamento':'badge-green','Aguardando':'badge-yellow','Encerrado':'badge-red','Suspenso':'badge-blue'}[d.status]||'badge-gold';
-  prependRow('tb-processos',`<tr>
-    <td style="font-family:'DM Mono',monospace;font-size:.78rem">${esc(d.numero)}</td>
-    <td>${esc(d.vara)}</td>
-    <td>${cli?esc(cli.nome):'—'}</td>
-    <td>${esc(d.natureza)}</td>
-    <td>${fm(d.valor_causa||0)}</td>
-    <td><span class="badge ${sc}">${esc(d.status)}</span></td>
-  </tr>`);
+function renderTabelaProcessos(){
+  const tb=g('tb-processos');if(!tb)return;
+  if(!db.processos.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">Nenhum processo cadastrado.</td></tr>';setText('cnt-proc',0);return;}
+  tb.innerHTML=db.processos.map(p=>{
+    const cli=db.clientes.find(c=>c.id==p.cliente_id);
+    const sc={'Em andamento':'badge-green','Aguardando':'badge-yellow','Encerrado':'badge-red','Suspenso':'badge-blue'}[p.status]||'badge-gold';
+    return`<tr><td style="font-family:'DM Mono',monospace;font-size:.78rem">${esc(p.numero)}</td>
+    <td>${esc(p.vara)}</td><td>${cli?esc(cli.nome):'—'}</td><td>${esc(p.natureza)}</td>
+    <td>${fm(p.valor_causa||0)}</td><td><span class="badge ${sc}">${esc(p.status)}</span></td>
+    <td><button class="btn btn-sm btn-danger" onclick="excluirItem('processos','processos.json',${p.id},'processo')">🗑</button></td></tr>`;
+  }).join('');
   setText('cnt-proc',db.processos.length);
-  showSending('st-proc');
-  wh('criar_processo',d).finally(()=>hideSending('st-proc'));
-  ['proc-num','proc-vara','proc-cli','proc-valor','proc-nat','proc-status'].forEach(id=>{const el=g(id);if(el)el.value='';});
-  refreshSel();
-  toast('Processo salvo!','success');
 }
-
-/* ══════════════════════════════════
-   CADASTRO — ADVOGADOS
-══════════════════════════════════ */
-function salvarAdvogado(){
-  if(!req(['adv-nome','adv-email','adv-cargo'],'campos obrigatórios')) return;
-  const d={
-    id:uid(),
-    nome:gv('adv-nome'), email:gv('adv-email'), telefone:gv('adv-tel'),
-    cargo:gv('adv-cargo'), banco:gv('adv-banco'), agencia:gv('adv-ag'),
-    conta_bancaria:gv('adv-conta'), percentual:gv('adv-perc')
-  };
-  db.advogados.push(d);
-  prependRow('tb-advogados',`<tr>
-    <td>${esc(d.nome)}</td>
-    <td><span class="badge badge-gold">${esc(d.cargo)}</span></td>
-    <td>${esc(d.email)}</td>
-    <td>${esc(d.banco)||'—'}</td><td>${esc(d.conta_bancaria)||'—'}</td>
-    <td>${d.percentual?d.percentual+'%':'—'}</td>
-  </tr>`);
+function renderTabelaAdvogados(){
+  const tb=g('tb-advogados');if(!tb)return;
+  if(!db.advogados.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">Nenhum colaborador cadastrado.</td></tr>';setText('cnt-adv',0);return;}
+  tb.innerHTML=db.advogados.map(a=>`<tr>
+    <td>${esc(a.nome)}</td><td><span class="badge badge-gold">${esc(a.cargo)}</span></td>
+    <td>${esc(a.email)||'—'}</td><td>${esc(a.banco)||'—'}</td><td>${esc(a.conta_bancaria)||'—'}</td>
+    <td>${a.percentual!=null&&a.percentual!==''?a.percentual+'%':'—'}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="excluirItem('advogados','advogados.json',${a.id},'colaborador')">🗑</button></td>
+  </tr>`).join('');
   setText('cnt-adv',db.advogados.length);
-  showSending('st-adv');
-  wh('criar_advogado',d).finally(()=>hideSending('st-adv'));
-  ['adv-nome','adv-email','adv-tel','adv-cargo','adv-banco','adv-ag','adv-conta','adv-perc'].forEach(id=>{const el=g(id);if(el)el.value='';});
-  refreshSel();
-  toast('Colaborador salvo!','success');
 }
-
-/* ══════════════════════════════════
-   CADASTRO — CONTAS BANCÁRIAS
-══════════════════════════════════ */
-function salvarConta(){
-  if(!req(['cta-banco','cta-ag','cta-num','cta-saldo'],'campos obrigatórios')) return;
-  const saldoIni=parseFloat(gv('cta-saldo'))||0;
-  const d={
-    id:uid(),
-    banco:gv('cta-banco'), agencia:gv('cta-ag'), numero_conta:gv('cta-num'),
-    saldo_inicial:saldoIni, saldo:saldoIni, descricao:gv('cta-desc')
-  };
-  db.contas.push(d);
-  prependRow('tb-contas',`<tr>
-    <td>${esc(d.banco)}</td><td>${esc(d.agencia)}</td>
-    <td style="font-family:'DM Mono',monospace">${esc(d.numero_conta)}</td>
-    <td>${fm(d.saldo_inicial)}</td>
-    <td id="saldo-cta-${d.id}">${fm(d.saldo)}</td>
-    <td>${esc(d.descricao)||'—'}</td>
-  </tr>`);
+function renderTabelaContas(){
+  const tb=g('tb-contas');if(!tb)return;
+  if(!db.contas.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">Nenhuma conta cadastrada.</td></tr>';setText('cnt-cta',0);return;}
+  tb.innerHTML=db.contas.map(ct=>`<tr>
+    <td>${esc(ct.banco)}</td><td>${esc(ct.agencia)}</td>
+    <td style="font-family:'DM Mono',monospace">${esc(ct.numero_conta)}</td>
+    <td>${fm(ct.saldo_inicial)}</td><td id="saldo-cta-${ct.id}">${fm(ct.saldo)}</td>
+    <td>${esc(ct.descricao)||'—'}</td>
+    <td><button class="btn btn-sm btn-danger" onclick="excluirContaBanc(${ct.id})">🗑</button></td>
+  </tr>`).join('');
   setText('cnt-cta',db.contas.length);
-  showSending('st-cta');
-  wh('criar_conta_bancaria',d).finally(()=>hideSending('st-cta'));
-  ['cta-banco','cta-ag','cta-num','cta-saldo','cta-desc'].forEach(id=>{const el=g(id);if(el)el.value='';});
-  refreshSel();
-  renderTes();
-  toast('Conta salva!','success');
+}
+function renderTabelaDespesas(){
+  const tb=g('tb-despesas');if(!tb)return;
+  if(!db.despesas.length){tb.innerHTML='<tr class="empty-row"><td colspan="7">Nenhuma despesa registrada.</td></tr>';setText('cnt-desp',0);return;}
+  tb.innerHTML=db.despesas.map(d=>{
+    const sc=d.status==='Pago'?'badge-green':'badge-yellow';
+    const btn=d.status!=='Pago'?`<button class="btn btn-sm btn-success" onclick="pagarDesp(${d.id})">✔ Pagar</button>`:'—';
+    return`<tr id="row-desp-${d.id}"><td>${esc(d.descricao)}</td>
+    <td><span class="badge badge-blue">${esc(d.categoria)}</span></td>
+    <td style="color:var(--danger)">${fm(d.valor)}</td><td>${fd(d.data_venc)}</td>
+    <td>${esc(d.fornecedor)||'—'}</td>
+    <td id="st-desp-${d.id}"><span class="badge ${sc}">${esc(d.status)}</span></td>
+    <td>${btn}</td></tr>`;
+  }).join('');
+  setText('cnt-desp',db.despesas.length);
+}
+function renderTabelaRepasses(){
+  const tb=g('tb-repasses');if(!tb)return;
+  if(!db.repasses.length){tb.innerHTML='<tr class="empty-row"><td colspan="6">Nenhum repasse registrado.</td></tr>';setText('cnt-rep',0);return;}
+  tb.innerHTML=db.repasses.map(r=>{
+    const adv=db.advogados.find(a=>a.id==r.advogado_id),proc=db.processos.find(p=>p.id==r.processo_id);
+    const sc=r.status==='Pago'?'badge-green':'badge-yellow';
+    const btn=r.status!=='Pago'?`<button class="btn btn-sm btn-success" onclick="pagarRep(${r.id})">✔ Pagar</button>`:'—';
+    return`<tr id="row-rep-${r.id}"><td>${adv?esc(adv.nome):'—'}</td><td>${proc?esc(proc.numero):'—'}</td>
+    <td>${fm(r.valor)}</td><td>${fd(r.data)}</td>
+    <td id="st-rep-${r.id}"><span class="badge ${sc}">${esc(r.status)}</span></td>
+    <td>${btn}</td></tr>`;
+  }).join('');
+  setText('cnt-rep',db.repasses.length);
+}
+function renderTabelaTransferencias(){
+  const tb=g('tb-transf');if(!tb)return;
+  if(!db.transferencias.length){tb.innerHTML='<tr class="empty-row"><td colspan="5">Nenhuma transferência registrada.</td></tr>';return;}
+  tb.innerHTML=db.transferencias.map(t=>`<tr>
+    <td>${fd(t.data)}</td><td>${esc(t.origem_nome||t.conta_origem)}</td>
+    <td>${esc(t.destino_nome||t.conta_destino)}</td><td>${fm(t.valor)}</td><td>${esc(t.descricao)||'—'}</td>
+  </tr>`).join('');
+}
+function renderizarTudo(){
+  renderTabelaClientes();renderTabelaProcessos();renderTabelaAdvogados();renderTabelaContas();
+  renderTabelaDespesas();renderTabelaRepasses();renderTabelaTransferencias();
+  renderRecebiveis();refreshSel();renderDash();
+}
+
+/* ── Excluir genérico (para arrays simples em arquivo dedicado) ── */
+async function excluirItem(dbKey,arquivo,id,label){
+  if(!confirm(`Excluir este ${label}?`))return;
+  const idx=db[dbKey].findIndex(x=>x.id==id);
+  if(idx<0)return;
+  const removido=db[dbKey].splice(idx,1)[0];
+  try{
+    await ghPut(arquivo,db[dbKey]);
+    renderizarTudo();
+    toast(`${label.charAt(0).toUpperCase()+label.slice(1)} removido.`,'info');
+  }catch(e){
+    db[dbKey].splice(idx,0,removido);
+    toast('Erro ao excluir: '+e.message,'error');
+    await sincronizar(true);
+  }
+}
+async function excluirContaBanc(id){
+  if(!confirm('Excluir esta conta bancária?'))return;
+  const idx=db.contas.findIndex(x=>x.id==id);
+  if(idx<0)return;
+  const removido=db.contas.splice(idx,1)[0];
+  try{
+    await salvarDbJson();renderizarTudo();toast('Conta removida.','info');
+  }catch(e){
+    db.contas.splice(idx,0,removido);
+    toast('Erro ao excluir: '+e.message,'error');
+    await sincronizar(true);
+  }
 }
 
 /* ══════════════════════════════════
-   CONTAS A RECEBER
+   FORMULÁRIOS — SALVAR
 ══════════════════════════════════ */
-async function salvarRecebiveis(){
-  if(!req(['rec-cli','rec-tipo','rec-valor','rec-data'],'campos obrigatórios')) return;
-  const clienteId=gv('rec-cli');
-  const processoId=gv('rec-proc');
-  const tipo=gv('rec-tipo');
-  const valorTotal=parseFloat(gv('rec-valor'))||0;
-  const nparcelas=Math.max(1,parseInt(gv('rec-parc'))||1);
-  const dataBase=gv('rec-data');
-  const exito=gv('rec-exito');
-  const desc=gv('rec-desc');
-  const valorParc=valorTotal/nparcelas;
-  const primeiraData=new Date(dataBase+'T12:00:00');
+async function salvarCliente(){
+  if(!req(['cli-nome','cli-tipo','cli-cpf','cli-email']))return;
+  const d={id:uid(),nome:gv('cli-nome'),tipo:gv('cli-tipo'),cpf_cnpj:gv('cli-cpf'),email:gv('cli-email'),telefone:gv('cli-tel'),endereco:gv('cli-end')};
+  db.clientes.push(d);setBusy('btn-cli',true,'');
+  try{
+    await ghPut('clientes.json',db.clientes);
+    renderTabelaClientes();
+    ['cli-nome','cli-tipo','cli-cpf','cli-email','cli-tel','cli-end'].forEach(id=>{const e=g(id);if(e)e.value='';});
+    refreshSel();toast('Cliente salvo!','success');
+  }catch(e){toast('Erro: '+e.message,'error');db.clientes=db.clientes.filter(x=>x.id!==d.id);await sincronizar(true);}
+  finally{setBusy('btn-cli',false,'💾 Salvar Cliente');}
+}
 
-  showSending('st-rec');
-  for(let i=0;i<nparcelas;i++){
-    const venc=new Date(primeiraData);
-    venc.setMonth(primeiraData.getMonth()+i);
-    const d={
-      id:uid(), cliente_id:clienteId, processo_id:processoId,
-      tipo, valor_total:valorTotal, valor_parcela:valorParc,
-      parcela_num:i+1, total_parcelas:nparcelas,
-      data_venc:venc.toISOString().split('T')[0],
-      perc_exito:exito, descricao:desc, status:'Pendente', data_baixa:null
-    };
-    db.recebiveis.push(d);
-    await wh('registrar_recebivel',d);
+async function salvarProcesso(){
+  if(!req(['proc-num','proc-vara','proc-cli','proc-nat','proc-status']))return;
+  const d={id:uid(),numero:gv('proc-num'),vara:gv('proc-vara'),cliente_id:gv('proc-cli'),valor_causa:gv('proc-valor'),natureza:gv('proc-nat'),status:gv('proc-status')};
+  db.processos.push(d);setBusy('btn-proc',true,'');
+  try{
+    await ghPut('processos.json',db.processos);
+    renderTabelaProcessos();
+    ['proc-num','proc-vara','proc-cli','proc-valor','proc-nat','proc-status'].forEach(id=>{const e=g(id);if(e)e.value='';});
+    refreshSel();toast('Processo salvo!','success');
+  }catch(e){toast('Erro: '+e.message,'error');db.processos=db.processos.filter(x=>x.id!==d.id);await sincronizar(true);}
+  finally{setBusy('btn-proc',false,'💾 Salvar Processo');}
+}
+
+async function salvarAdvogado(){
+  if(!req(['adv-nome','adv-email','adv-cargo']))return;
+  const d={id:uid(),nome:gv('adv-nome'),email:gv('adv-email'),telefone:gv('adv-tel'),cargo:gv('adv-cargo'),banco:gv('adv-banco'),agencia:gv('adv-ag'),conta_bancaria:gv('adv-conta'),percentual:gv('adv-perc')};
+  db.advogados.push(d);setBusy('btn-adv',true,'');
+  try{
+    await ghPut('advogados.json',db.advogados);
+    renderTabelaAdvogados();
+    ['adv-nome','adv-email','adv-tel','adv-cargo','adv-banco','adv-ag','adv-conta','adv-perc'].forEach(id=>{const e=g(id);if(e)e.value='';});
+    refreshSel();toast('Colaborador salvo!','success');
+  }catch(e){toast('Erro: '+e.message,'error');db.advogados=db.advogados.filter(x=>x.id!==d.id);await sincronizar(true);}
+  finally{setBusy('btn-adv',false,'💾 Salvar Colaborador');}
+}
+
+async function salvarConta(){
+  if(!req(['cta-banco','cta-ag','cta-num','cta-saldo']))return;
+  const si=parseFloat(gv('cta-saldo'))||0;
+  const d={id:uid(),banco:gv('cta-banco'),agencia:gv('cta-ag'),numero_conta:gv('cta-num'),saldo_inicial:si,saldo:si,descricao:gv('cta-desc')};
+  db.contas.push(d);setBusy('btn-cta',true,'');
+  try{
+    await salvarDbJson();
+    renderTabelaContas();
+    ['cta-banco','cta-ag','cta-num','cta-saldo','cta-desc'].forEach(id=>{const e=g(id);if(e)e.value='';});
+    refreshSel();renderTes();toast('Conta salva!','success');
+  }catch(e){toast('Erro: '+e.message,'error');db.contas=db.contas.filter(x=>x.id!==d.id);await sincronizar(true);}
+  finally{setBusy('btn-cta',false,'💾 Salvar Conta');}
+}
+
+async function salvarRecebiveis(){
+  if(!req(['rec-cli','rec-tipo','rec-valor','rec-data']))return;
+  const cId=gv('rec-cli'),pId=gv('rec-proc'),tipo=gv('rec-tipo');
+  const vt=parseFloat(gv('rec-valor'))||0,np=Math.max(1,parseInt(gv('rec-parc'))||1);
+  const db0=gv('rec-data'),ex=gv('rec-exito'),desc=gv('rec-desc');
+  const vp=vt/np,pd=new Date(db0+'T12:00:00');
+  setBusy('btn-rec',true,'');
+  const novas=[];
+  for(let i=0;i<np;i++){
+    const v=new Date(pd);v.setMonth(pd.getMonth()+i);
+    novas.push({id:uid(),cliente_id:cId,processo_id:pId,tipo,valor_total:vt,valor_parcela:vp,parcela_num:i+1,total_parcelas:np,data_venc:v.toISOString().split('T')[0],perc_exito:ex,descricao:desc,status:'Pendente',data_baixa:null});
   }
-  hideSending('st-rec');
-  ['rec-cli','rec-proc','rec-tipo','rec-valor','rec-exito','rec-desc'].forEach(id=>{const el=g(id);if(el)el.value='';});
-  const rp=g('rec-parc'); if(rp) rp.value='1';
-  renderRecebiveis();
-  renderDash();
-  toast(`${nparcelas} parcela(s) gerada(s)!`,'success');
+  db.recebiveis.push(...novas);
+  try{
+    await ghPut('extrato.json',db.recebiveis);
+    ['rec-cli','rec-proc','rec-tipo','rec-valor','rec-exito','rec-desc'].forEach(id=>{const e=g(id);if(e)e.value='';});
+    const rp=g('rec-parc');if(rp)rp.value='1';
+    renderRecebiveis();renderDash();toast(`${np} parcela(s) registrada(s)!`,'success');
+  }catch(e){toast('Erro: '+e.message,'error');novas.forEach(n=>{db.recebiveis=db.recebiveis.filter(x=>x.id!==n.id);});await sincronizar(true);}
+  finally{setBusy('btn-rec',false,'➕ Registrar Recebível');}
 }
 
 function renderRecebiveis(){
-  const tb=g('tb-recebiveis');
-  const cnt=g('cnt-rec');
-  if(!tb) return;
+  const tb=g('tb-recebiveis'),cnt=g('cnt-rec');if(!tb)return;
   const t=today();
-  if(db.recebiveis.length===0){
-    tb.innerHTML='<tr class="empty-row"><td colspan="8">Nenhum recebível cadastrado.</td></tr>';
-    if(cnt) cnt.textContent=0; return;
-  }
+  if(!db.recebiveis.length){tb.innerHTML='<tr class="empty-row"><td colspan="8">Nenhum recebível cadastrado.</td></tr>';if(cnt)cnt.textContent=0;return;}
   tb.innerHTML=db.recebiveis.map(r=>{
-    const cli=db.clientes.find(c=>c.id==r.cliente_id);
-    const proc=db.processos.find(p=>p.id==r.processo_id);
+    const cli=db.clientes.find(c=>c.id==r.cliente_id),proc=db.processos.find(p=>p.id==r.processo_id);
     let sc='badge-yellow';
-    if(r.status==='Recebido') sc='badge-green';
-    else if(r.data_venc<t) sc='badge-red';
+    if(r.status==='Recebido')sc='badge-green';
+    else if(r.data_venc<t)sc='badge-red';
     const btn=r.status!=='Recebido'?`<button class="btn btn-sm btn-success" onclick="baixar(${r.id})">✔ Baixar</button>`:'—';
-    return `<tr id="row-rec-${r.id}">
-      <td>${cli?esc(cli.nome):'—'}</td>
-      <td>${proc?esc(proc.numero):'—'}</td>
-      <td><span class="badge badge-blue">${esc(r.tipo)}</span></td>
-      <td>${fm(r.valor_parcela)}</td>
-      <td>${r.parcela_num}/${r.total_parcelas}</td>
-      <td>${fd(r.data_venc)}</td>
-      <td id="st-rec-${r.id}"><span class="badge ${sc}">${r.status}</span></td>
-      <td>${btn}</td>
-    </tr>`;
+    return`<tr id="row-rec-${r.id}"><td>${cli?esc(cli.nome):'—'}</td><td>${proc?esc(proc.numero):'—'}</td>
+    <td><span class="badge badge-blue">${esc(r.tipo)}</span></td><td>${fm(r.valor_parcela)}</td>
+    <td>${r.parcela_num}/${r.total_parcelas}</td><td>${fd(r.data_venc)}</td>
+    <td id="st-rec-${r.id}"><span class="badge ${sc}">${r.status}</span></td>
+    <td>${btn}</td></tr>`;
   }).join('');
-  if(cnt) cnt.textContent=db.recebiveis.length;
+  if(cnt)cnt.textContent=db.recebiveis.length;
 }
 
-// Baixa de recebível — envia webhook com status atualizado
 async function baixar(id){
-  const r=db.recebiveis.find(x=>x.id===id);
-  if(!r||r.status==='Recebido') return;
-  r.status='Recebido'; r.data_baixa=today();
-  const st=g('st-rec-'+id);
-  if(st) st.innerHTML='<span class="badge badge-green">Recebido</span>';
-  const row=g('row-rec-'+id);
-  if(row){const td=row.cells[7];if(td)td.textContent='—';}
-  await wh('baixa_recebivel',r);
-  renderDash();
+  const r=db.recebiveis.find(x=>x.id===id);if(!r||r.status==='Recebido')return;
+  r.status='Recebido';r.data_baixa=today();
+  try{await ghPut('extrato.json',db.recebiveis);renderRecebiveis();renderDash();toast('Recebível baixado!','success');}
+  catch(e){r.status='Pendente';r.data_baixa=null;toast('Erro: '+e.message,'error');await sincronizar(true);}
 }
 
-/* ══════════════════════════════════
-   CONTAS A PAGAR — DESPESAS
-══════════════════════════════════ */
-function salvarDespesa(){
-  if(!req(['desp-desc','desp-cat','desp-valor','desp-data'],'campos obrigatórios')) return;
-  const d={
-    id:uid(), descricao:gv('desp-desc'), categoria:gv('desp-cat'),
-    valor:parseFloat(gv('desp-valor'))||0, data_venc:gv('desp-data'),
-    fornecedor:gv('desp-forn'), processo_id:gv('desp-proc'), status:'Pendente'
-  };
-  db.despesas.push(d);
-  prependRow('tb-despesas',`<tr id="row-desp-${d.id}">
-    <td>${esc(d.descricao)}</td>
-    <td><span class="badge badge-blue">${esc(d.categoria)}</span></td>
-    <td style="color:var(--danger)">${fm(d.valor)}</td>
-    <td>${fd(d.data_venc)}</td>
-    <td>${esc(d.fornecedor)||'—'}</td>
-    <td id="st-desp-${d.id}"><span class="badge badge-yellow">Pendente</span></td>
-    <td><button class="btn btn-sm btn-success" onclick="pagarDesp(${d.id})">✔ Pagar</button></td>
-  </tr>`);
-  setText('cnt-desp',db.despesas.length);
-  showSending('st-desp');
-  wh('registrar_despesa',d).finally(()=>hideSending('st-desp'));
-  ['desp-desc','desp-cat','desp-valor','desp-data','desp-forn','desp-proc'].forEach(id=>{const el=g(id);if(el)el.value='';});
-  renderDash();
-  toast('Despesa registrada!','success');
+async function salvarDespesa(){
+  if(!req(['desp-desc','desp-cat','desp-valor','desp-data']))return;
+  const d={id:uid(),descricao:gv('desp-desc'),categoria:gv('desp-cat'),valor:parseFloat(gv('desp-valor'))||0,data_venc:gv('desp-data'),fornecedor:gv('desp-forn'),processo_id:gv('desp-proc'),status:'Pendente'};
+  db.despesas.push(d);setBusy('btn-desp',true,'');
+  try{
+    await salvarDbJson();renderTabelaDespesas();
+    ['desp-desc','desp-cat','desp-valor','desp-data','desp-forn','desp-proc'].forEach(id=>{const e=g(id);if(e)e.value='';});
+    renderDash();toast('Despesa registrada!','success');
+  }catch(e){toast('Erro: '+e.message,'error');db.despesas=db.despesas.filter(x=>x.id!==d.id);await sincronizar(true);}
+  finally{setBusy('btn-desp',false,'💾 Registrar Despesa');}
 }
 
 async function pagarDesp(id){
-  const d=db.despesas.find(x=>x.id===id);
-  if(!d||d.status==='Pago') return;
+  const d=db.despesas.find(x=>x.id===id);if(!d||d.status==='Pago')return;
   d.status='Pago';
-  const st=g('st-desp-'+id);if(st)st.innerHTML='<span class="badge badge-green">Pago</span>';
-  const row=g('row-desp-'+id);if(row){const td=row.cells[6];if(td)td.textContent='—';}
-  await wh('pagar_despesa',d);
-  renderDash();
+  try{await salvarDbJson();renderTabelaDespesas();renderDash();toast('Despesa paga!','success');}
+  catch(e){d.status='Pendente';toast('Erro: '+e.message,'error');await sincronizar(true);}
 }
 
-/* ══════════════════════════════════
-   CONTAS A PAGAR — REPASSES
-══════════════════════════════════ */
-function salvarRepasse(){
-  if(!req(['rep-adv','rep-proc','rep-valor','rep-data'],'campos obrigatórios')) return;
-  const d={
-    id:uid(), advogado_id:gv('rep-adv'), processo_id:gv('rep-proc'),
-    valor:parseFloat(gv('rep-valor'))||0, data:gv('rep-data'),
-    observacoes:gv('rep-obs'), status:'Pendente'
-  };
-  db.repasses.push(d);
-  const adv=db.advogados.find(a=>a.id==d.advogado_id);
-  const proc=db.processos.find(p=>p.id==d.processo_id);
-  prependRow('tb-repasses',`<tr id="row-rep-${d.id}">
-    <td>${adv?esc(adv.nome):'—'}</td>
-    <td>${proc?esc(proc.numero):'—'}</td>
-    <td>${fm(d.valor)}</td>
-    <td>${fd(d.data)}</td>
-    <td id="st-rep-${d.id}"><span class="badge badge-yellow">Pendente</span></td>
-    <td><button class="btn btn-sm btn-success" onclick="pagarRep(${d.id})">✔ Pagar</button></td>
-  </tr>`);
-  setText('cnt-rep',db.repasses.length);
-  showSending('st-rep');
-  wh('registrar_repasse',d).finally(()=>hideSending('st-rep'));
-  ['rep-adv','rep-proc','rep-valor','rep-data','rep-obs'].forEach(id=>{const el=g(id);if(el)el.value='';});
-  renderDash();
-  toast('Repasse registrado!','success');
+async function salvarRepasse(){
+  if(!req(['rep-adv','rep-proc','rep-valor','rep-data']))return;
+  const d={id:uid(),advogado_id:gv('rep-adv'),processo_id:gv('rep-proc'),valor:parseFloat(gv('rep-valor'))||0,data:gv('rep-data'),observacoes:gv('rep-obs'),status:'Pendente'};
+  db.repasses.push(d);setBusy('btn-rep',true,'');
+  try{
+    await ghPut('repasses.json',db.repasses);renderTabelaRepasses();
+    ['rep-adv','rep-proc','rep-valor','rep-data','rep-obs'].forEach(id=>{const e=g(id);if(e)e.value='';});
+    renderDash();toast('Repasse registrado!','success');
+  }catch(e){toast('Erro: '+e.message,'error');db.repasses=db.repasses.filter(x=>x.id!==d.id);await sincronizar(true);}
+  finally{setBusy('btn-rep',false,'💾 Registrar Repasse');}
 }
 
 async function pagarRep(id){
-  const r=db.repasses.find(x=>x.id===id);
-  if(!r||r.status==='Pago') return;
+  const r=db.repasses.find(x=>x.id===id);if(!r||r.status==='Pago')return;
   r.status='Pago';
-  const st=g('st-rep-'+id);if(st)st.innerHTML='<span class="badge badge-green">Pago</span>';
-  const row=g('row-rep-'+id);if(row){const td=row.cells[5];if(td)td.textContent='—';}
-  await wh('pagar_repasse',r);
-  renderDash();
+  try{await ghPut('repasses.json',db.repasses);renderTabelaRepasses();renderDash();toast('Repasse pago!','success');}
+  catch(e){r.status='Pendente';toast('Erro: '+e.message,'error');await sincronizar(true);}
 }
 
-/* ══════════════════════════════════
-   TESOURARIA — TRANSFERÊNCIAS
-══════════════════════════════════ */
 async function salvarTransferencia(){
-  const origId=gv('transf-orig'), destId=gv('transf-dest');
-  const val=parseFloat(gv('transf-valor'))||0;
+  const origId=gv('transf-orig'),destId=gv('transf-dest'),val=parseFloat(gv('transf-valor'))||0;
   if(!origId||!destId){toast('Selecione origem e destino.','error');return;}
   if(origId===destId){toast('Origem e destino iguais.','error');return;}
   if(val<=0){toast('Valor inválido.','error');return;}
-  const orig=db.contas.find(c=>String(c.id)===String(origId));
-  const dest=db.contas.find(c=>String(c.id)===String(destId));
+  const orig=db.contas.find(c=>String(c.id)===String(origId)),dest=db.contas.find(c=>String(c.id)===String(destId));
   if(!orig||!dest){toast('Conta não encontrada.','error');return;}
-  orig.saldo=(orig.saldo??parseFloat(orig.saldo_inicial)??0)-val;
-  dest.saldo=(dest.saldo??parseFloat(dest.saldo_inicial)??0)+val;
-  const elo=g('saldo-cta-'+orig.id);if(elo)elo.textContent=fm(orig.saldo);
-  const eld=g('saldo-cta-'+dest.id);if(eld)eld.textContent=fm(dest.saldo);
-  const d={
-    id:uid(), conta_origem:origId, conta_destino:destId,
-    origem_nome:`${orig.banco} — ${orig.numero_conta}`,
-    destino_nome:`${dest.banco} — ${dest.numero_conta}`,
-    valor:val, data:gv('transf-data'), descricao:gv('transf-desc')
-  };
-  db.transferencias.push(d);
-  prependRow('tb-transf',`<tr>
-    <td>${fd(d.data)}</td><td>${esc(d.origem_nome)}</td>
-    <td>${esc(d.destino_nome)}</td><td>${fm(val)}</td><td>${esc(d.descricao)||'—'}</td>
-  </tr>`);
-  showSending('st-transf');
-  await wh('transferencia',d);
-  hideSending('st-transf');
-  ['transf-orig','transf-dest','transf-valor','transf-data','transf-desc'].forEach(id=>{const el=g(id);if(el)el.value='';});
-  renderTes();
-  toast('Transferência registrada!','success');
+  const so=orig.saldo,sd=dest.saldo;
+  orig.saldo=(parseFloat(orig.saldo)||0)-val;
+  dest.saldo=(parseFloat(dest.saldo)||0)+val;
+  const d={id:uid(),conta_origem:origId,conta_destino:destId,origem_nome:`${orig.banco} — ${orig.numero_conta}`,destino_nome:`${dest.banco} — ${dest.numero_conta}`,valor:val,data:gv('transf-data'),descricao:gv('transf-desc')};
+  db.transferencias.push(d);setBusy('btn-transf',true,'');
+  try{
+    await salvarDbJson();renderTabelaContas();renderTabelaTransferencias();
+    ['transf-orig','transf-dest','transf-valor','transf-data','transf-desc'].forEach(id=>{const e=g(id);if(e)e.value='';});
+    renderTes();toast('Transferência registrada!','success');
+  }catch(e){
+    orig.saldo=so;dest.saldo=sd;db.transferencias=db.transferencias.filter(x=>x.id!==d.id);
+    toast('Erro: '+e.message,'error');await sincronizar(true);
+  }finally{setBusy('btn-transf',false,'🔄 Registrar Transferência');}
 }
 
+/* ── Tesouraria ── */
 function renderTes(){
   const el=g('cards-tes');if(!el)return;
-  const saldo=db.contas.reduce((s,c)=>s+(c.saldo??parseFloat(c.saldo_inicial)??0),0);
+  const saldo=db.contas.reduce((s,c)=>s+(parseFloat(c.saldo)||0),0);
   const mes=new Date().getMonth(),ano=new Date().getFullYear();
   const aRec=db.recebiveis.filter(r=>r.status!=='Recebido'&&parseMes(r.data_venc)===mes&&parseAno(r.data_venc)===ano).reduce((s,r)=>s+parseFloat(r.valor_parcela||0),0);
   const aPag=[...db.despesas,...db.repasses].filter(d=>d.status!=='Pago').reduce((s,d)=>s+parseFloat(d.valor||0),0);
@@ -1005,395 +979,147 @@ function renderTes(){
     <div class="card gold"><div class="card-label">Saldo Total</div><div class="card-value">${fm(saldo)}</div><div class="card-sub">${db.contas.length} conta(s)</div></div>
     <div class="card green"><div class="card-label">A Receber no Mês</div><div class="card-value pos">${fm(aRec)}</div><div class="card-sub">Parcelas pendentes</div></div>
     <div class="card red"><div class="card-label">A Pagar</div><div class="card-value neg">${fm(aPag)}</div><div class="card-sub">Pendentes</div></div>
-    <div class="card blue"><div class="card-label">Saldo Projetado</div><div class="card-value">${fm(saldo+aRec-aPag)}</div><div class="card-sub">Estimativa</div></div>
-  `;
+    <div class="card blue"><div class="card-label">Saldo Projetado</div><div class="card-value">${fm(saldo+aRec-aPag)}</div><div class="card-sub">Estimativa</div></div>`;
 }
 
-function parseMes(ds){return ds?parseInt(ds.split('-')[1])-1:-1;}
-function parseAno(ds){return ds?parseInt(ds.split('-')[0]):-1;}
-
-/* ══════════════════════════════════
-   CONCILIAÇÃO
-══════════════════════════════════ */
+/* ── Conciliação ── */
 let concilLancs=[];
-
 function simularCSV(){
   const t=new Date(),ds=n=>{const d=new Date(t);d.setDate(d.getDate()-n);return d.toISOString().split('T')[0];};
   g('concil-txt').value=`${ds(5)};Recebimento honorários cliente X;3500.00\n${ds(4)};Pagamento aluguel;-2800.00\n${ds(3)};TED recebida;5000.00\n${ds(2)};Material escritório;-450.00\n${ds(1)};Honorário sucumbência;12000.00`;
 }
-
 function importarLancamentos(){
-  const raw=(gv('concil-txt')).trim();
-  if(!raw){toast('Cole os lançamentos no campo de texto.','error');return;}
-  concilLancs=raw.split('\n').map((line,i)=>{
-    const p=line.split(';');
-    return{id:'cl'+i,data:(p[0]||'').trim(),descricao:(p[1]||'').trim(),valor:parseFloat(p[2])||0,vinculado:null};
-  }).filter(l=>l.data&&l.descricao);
+  const raw=gv('concil-txt').trim();if(!raw){toast('Cole os lançamentos.','error');return;}
+  concilLancs=raw.split('\n').map((l,i)=>{const p=l.split(';');return{id:'cl'+i,data:(p[0]||'').trim(),descricao:(p[1]||'').trim(),valor:parseFloat(p[2])||0,vinculado:null};}).filter(l=>l.data&&l.descricao);
   if(!concilLancs.length){toast('Nenhum lançamento válido.','error');return;}
-  g('concil-res').style.display='block';
-  renderConcil();
-  wh('importar_lancamentos',{total:concilLancs.length,lancamentos:concilLancs});
-  toast(`${concilLancs.length} lançamentos importados.`,'success');
+  g('concil-res').style.display='block';renderConcil();toast(`${concilLancs.length} lançamentos importados.`,'success');
 }
-
 function renderConcil(){
-  g('concil-lista').innerHTML=concilLancs.map(l=>`
-    <div class="concil-item">
-      <div><div style="font-size:.75rem;color:var(--text3)">${fd(l.data)}</div><div>${esc(l.descricao)}</div></div>
-      <span style="font-family:'DM Mono',monospace;font-size:.88rem;color:${l.valor>=0?'var(--success)':'var(--danger)'}">${fm(l.valor)}</span>
-      <span id="vinc-${l.id}">${l.vinculado?'<span class="badge badge-green">✔ Vinculado</span>':'<span class="badge badge-yellow">Pendente</span>'}</span>
-    </div>`).join('');
-
-  const pendentes=[
+  g('concil-lista').innerHTML=concilLancs.map(l=>`<div class="concil-item">
+    <div><div style="font-size:.75rem;color:var(--text3)">${fd(l.data)}</div><div>${esc(l.descricao)}</div></div>
+    <span style="font-family:'DM Mono',monospace;font-size:.88rem;color:${l.valor>=0?'var(--success)':'var(--danger)'}">${fm(l.valor)}</span>
+    <span>${l.vinculado?'<span class="badge badge-green">✔ Vinculado</span>':'<span class="badge badge-yellow">Pendente</span>'}</span>
+  </div>`).join('');
+  const pend=[
     ...db.recebiveis.filter(r=>r.status!=='Recebido').map(r=>({v:`rec:${r.id}`,l:`Recebível: ${cliName(r.cliente_id)} — ${fm(r.valor_parcela)}`})),
     ...db.despesas.filter(d=>d.status!=='Pago').map(d=>({v:`desp:${d.id}`,l:`Despesa: ${esc(d.descricao)} — ${fm(d.valor)}`}))
   ];
-
-  g('concil-form').innerHTML=`
-    <div class="form-grid" style="margin-bottom:14px">
-      <div class="form-group"><label>Lançamento Importado</label>
-        <select id="sel-cl"><option value="">Selecionar</option>${concilLancs.map(l=>`<option value="${l.id}">${fd(l.data)} — ${esc(l.descricao)}</option>`).join('')}</select>
-      </div>
-      <div class="form-group"><label>Vincular a</label>
-        <select id="sel-cv"><option value="">Selecionar...</option>${pendentes.map(p=>`<option value="${p.v}">${p.l}</option>`).join('')}</select>
-      </div>
-    </div>
-    <button class="btn btn-primary btn-sm" onclick="vincularConcil()">🔗 Vincular</button>
-  `;
+  g('concil-form').innerHTML=`<div class="form-grid" style="margin-bottom:14px">
+    <div class="form-group"><label>Lançamento Importado</label>
+      <select id="sel-cl"><option value="">Selecionar</option>${concilLancs.map(l=>`<option value="${l.id}">${fd(l.data)} — ${esc(l.descricao)}</option>`).join('')}</select></div>
+    <div class="form-group"><label>Vincular a</label>
+      <select id="sel-cv"><option value="">Selecionar...</option>${pend.map(p=>`<option value="${p.v}">${p.l}</option>`).join('')}</select></div>
+  </div><button class="btn btn-primary btn-sm" onclick="vincularConcil()">🔗 Vincular</button>`;
 }
-
-async function vincularConcil(){
+function vincularConcil(){
   const lancId=gv('sel-cl'),vincId=gv('sel-cv');
   if(!lancId||!vincId){toast('Selecione o lançamento e o item.','error');return;}
   const l=concilLancs.find(x=>x.id===lancId);
-  if(l){l.vinculado=vincId;await wh('vincular_conciliacao',{lancamento_id:lancId,vinculado_a:vincId});renderConcil();toast('Lançamento vinculado!','success');}
+  if(l){l.vinculado=vincId;renderConcil();toast('Lançamento vinculado!','success');}
 }
 
-/* ══════════════════════════════════
-   DASHBOARD
-══════════════════════════════════ */
+/* ── Dashboard ── */
 let cDashBar=null,cDashLine=null;
-
 function renderDash(){
   renderTes();
-  const cardsEl=g('dash-cards');if(!cardsEl)return;
+  const ce=g('dash-cards');if(!ce)return;
   const mes=new Date().getMonth(),ano=new Date().getFullYear();
-  const saldo=db.contas.reduce((s,c)=>s+(c.saldo??parseFloat(c.saldo_inicial)??0),0);
+  const saldo=db.contas.reduce((s,c)=>s+(parseFloat(c.saldo)||0),0);
   const recMes=db.recebiveis.filter(r=>r.status==='Recebido'&&parseMes(r.data_baixa)===mes&&parseAno(r.data_baixa)===ano).reduce((s,r)=>s+parseFloat(r.valor_parcela||0),0);
   const aRec=db.recebiveis.filter(r=>r.status!=='Recebido'&&parseMes(r.data_venc)===mes&&parseAno(r.data_venc)===ano).reduce((s,r)=>s+parseFloat(r.valor_parcela||0),0);
   const aPag=[...db.despesas,...db.repasses].filter(d=>d.status!=='Pago').reduce((s,d)=>s+parseFloat(d.valor||0),0);
   const pagos=[...db.despesas,...db.repasses].filter(d=>d.status==='Pago').reduce((s,d)=>s+parseFloat(d.valor||0),0);
-
-  cardsEl.innerHTML=`
+  ce.innerHTML=`
     <div class="card gold"><div class="card-label">Saldo Atual</div><div class="card-value">${fm(saldo)}</div><div class="card-sub">${db.contas.length} conta(s)</div></div>
     <div class="card green"><div class="card-label">A Receber no Mês</div><div class="card-value pos">${fm(aRec)}</div><div class="card-sub">${db.recebiveis.filter(r=>r.status!=='Recebido').length} parcela(s)</div></div>
     <div class="card red"><div class="card-label">A Pagar</div><div class="card-value neg">${fm(aPag)}</div><div class="card-sub">${db.despesas.filter(d=>d.status!=='Pago').length} pendente(s)</div></div>
-    <div class="card blue"><div class="card-label">Saldo Projetado</div><div class="card-value">${fm(saldo+aRec-aPag)}</div><div class="card-sub">Fim do mês</div></div>
-  `;
-
+    <div class="card blue"><div class="card-label">Saldo Projetado</div><div class="card-value">${fm(saldo+aRec-aPag)}</div><div class="card-sub">Fim do mês</div></div>`;
   const all=[
     ...db.recebiveis.filter(r=>r.status==='Recebido').map(r=>({data:r.data_baixa||r.data_venc,desc:'Honorário: '+cliName(r.cliente_id),tipo:'Receita',valor:r.valor_parcela,status:'Recebido'})),
     ...db.despesas.map(d=>({data:d.data_venc,desc:d.descricao,tipo:'Despesa',valor:d.valor,status:d.status})),
     ...db.repasses.map(r=>({data:r.data,desc:'Repasse: '+advName(r.advogado_id),tipo:'Repasse',valor:r.valor,status:r.status}))
   ].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,8);
-
   const tb=g('tb-ultimos');
-  if(tb) tb.innerHTML=all.length?all.map(l=>`<tr>
+  if(tb)tb.innerHTML=all.length?all.map(l=>`<tr>
     <td>${fd(l.data)}</td><td>${esc(l.desc)}</td>
     <td><span class="badge ${l.tipo==='Receita'?'badge-green':l.tipo==='Despesa'?'badge-red':'badge-blue'}">${l.tipo}</span></td>
     <td style="color:${l.tipo==='Receita'?'var(--success)':'var(--danger)'}">${fm(l.valor)}</td>
     <td><span class="badge ${l.status==='Recebido'||l.status==='Pago'?'badge-green':'badge-yellow'}">${l.status}</span></td>
-  </tr>`).join('')
-  :'<tr class="empty-row"><td colspan="5">Nenhum lançamento ainda.</td></tr>';
-
+  </tr>`).join(''):'<tr class="empty-row"><td colspan="5">Nenhum lançamento ainda.</td></tr>';
   buildDashCharts(recMes,pagos);
 }
-
 function buildDashCharts(rec,desp){
-  const ctx1=g('c-dash-bar'),ctx2=g('c-dash-line');
-  if(!ctx1||!ctx2)return;
+  const c1=g('c-dash-bar'),c2=g('c-dash-line');if(!c1||!c2)return;
   if(cDashBar){cDashBar.destroy();cDashBar=null;}
-  cDashBar=new Chart(ctx1,{
-    type:'bar',
-    data:{labels:['Receitas','Despesas'],datasets:[{data:[rec,desp],
-      backgroundColor:['rgba(76,175,135,.7)','rgba(224,92,92,.7)'],
-      borderColor:['#4caf87','#e05c5c'],borderWidth:1,borderRadius:6}]},
-    options:{responsive:true,plugins:{legend:{display:false}},
-      scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#a0a8bc'}},
-              y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#a0a8bc',callback:v=>'R$'+Number(v).toLocaleString('pt-BR')}}}}
-  });
+  cDashBar=new Chart(c1,{type:'bar',data:{labels:['Receitas','Despesas'],datasets:[{data:[rec,desp],backgroundColor:['rgba(76,175,135,.7)','rgba(224,92,92,.7)'],borderColor:['#4caf87','#e05c5c'],borderWidth:1,borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#a0a8bc'}},y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#a0a8bc',callback:v=>'R$'+Number(v).toLocaleString('pt-BR')}}}}});
   if(cDashLine){cDashLine.destroy();cDashLine=null;}
-  const labels=[],rA=[],pA=[];
-  const now=new Date();
+  const labels=[],rA=[],pA=[],now=new Date();
   for(let i=0;i<30;i++){
-    const d=new Date(now);d.setDate(now.getDate()+i);
-    const ds=d.toISOString().split('T')[0];
+    const d=new Date(now);d.setDate(now.getDate()+i);const ds=d.toISOString().split('T')[0];
     labels.push(`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`);
     rA.push(db.recebiveis.filter(r=>r.status!=='Recebido'&&r.data_venc===ds).reduce((s,r)=>s+parseFloat(r.valor_parcela||0),0));
     pA.push(db.despesas.filter(d2=>d2.status!=='Pago'&&d2.data_venc===ds).reduce((s,d2)=>s+parseFloat(d2.valor||0),0));
   }
-  cDashLine=new Chart(ctx2,{
-    type:'line',
-    data:{labels,datasets:[
-      {label:'Receitas',data:rA,borderColor:'#4caf87',backgroundColor:'rgba(76,175,135,.1)',fill:true,tension:.3,pointRadius:2},
-      {label:'Despesas',data:pA,borderColor:'#e05c5c',backgroundColor:'rgba(224,92,92,.1)',fill:true,tension:.3,pointRadius:2}
-    ]},
-    options:{responsive:true,plugins:{legend:{labels:{color:'#a0a8bc',font:{size:11}}}},
-      scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6b7494',maxTicksLimit:8}},
-              y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a0a8bc',callback:v=>'R$'+Number(v).toLocaleString('pt-BR')}}}}
-  });
+  cDashLine=new Chart(c2,{type:'line',data:{labels,datasets:[{label:'Receitas',data:rA,borderColor:'#4caf87',backgroundColor:'rgba(76,175,135,.1)',fill:true,tension:.3,pointRadius:2},{label:'Despesas',data:pA,borderColor:'#e05c5c',backgroundColor:'rgba(224,92,92,.1)',fill:true,tension:.3,pointRadius:2}]},options:{responsive:true,plugins:{legend:{labels:{color:'#a0a8bc',font:{size:11}}}},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6b7494',maxTicksLimit:8}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a0a8bc',callback:v=>'R$'+Number(v).toLocaleString('pt-BR')}}}}});
 }
 
-/* ══════════════════════════════════
-   RELATÓRIOS
-══════════════════════════════════ */
+/* ── Relatórios ── */
 let cDRE=null,cFluxoProj=null;
-
 function renderDRE(){
   const mes=new Date().getMonth(),ano=new Date().getFullYear();
   const totalRec=db.recebiveis.filter(r=>r.status==='Recebido'&&parseMes(r.data_baixa)===mes&&parseAno(r.data_baixa)===ano).reduce((s,r)=>s+parseFloat(r.valor_parcela||0),0);
   const totalDesp=[...db.despesas,...db.repasses].filter(d=>d.status==='Pago').reduce((s,d)=>s+parseFloat(d.valor||0),0);
   const result=totalRec-totalDesp;
-  setText('rel-rec',fm(totalRec));
-  setText('rel-desp',fm(totalDesp));
-  const rr=g('rel-result');
-  if(rr){rr.textContent=fm(Math.abs(result));rr.className='card-value '+(result>=0?'pos':'neg');}
+  setText('rel-rec',fm(totalRec));setText('rel-desp',fm(totalDesp));
+  const rr=g('rel-result');if(rr){rr.textContent=fm(Math.abs(result));rr.className='card-value '+(result>=0?'pos':'neg');}
   const ctx=g('c-dre');if(!ctx)return;
   if(cDRE){cDRE.destroy();cDRE=null;}
-  const cats={};
-  db.despesas.filter(d=>d.status==='Pago').forEach(d=>{cats[d.categoria]=(cats[d.categoria]||0)+parseFloat(d.valor||0);});
-  cDRE=new Chart(ctx,{
-    type:'bar',
-    data:{labels:['Receitas',...Object.keys(cats)],
-      datasets:[{data:[totalRec,...Object.values(cats)],
-        backgroundColor:['rgba(76,175,135,.7)',...Object.keys(cats).map(()=>'rgba(224,92,92,.65)')],borderRadius:6}]},
-    options:{responsive:true,plugins:{legend:{display:false}},
-      scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#a0a8bc'}},
-              y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#a0a8bc',callback:v=>'R$'+Number(v).toLocaleString('pt-BR')}}}}
-  });
+  const cats={};db.despesas.filter(d=>d.status==='Pago').forEach(d=>{cats[d.categoria]=(cats[d.categoria]||0)+parseFloat(d.valor||0);});
+  cDRE=new Chart(ctx,{type:'bar',data:{labels:['Receitas',...Object.keys(cats)],datasets:[{data:[totalRec,...Object.values(cats)],backgroundColor:['rgba(76,175,135,.7)',...Object.keys(cats).map(()=>'rgba(224,92,92,.65)')],borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#a0a8bc'}},y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#a0a8bc',callback:v=>'R$'+Number(v).toLocaleString('pt-BR')}}}}});
 }
-
 function renderFluxoProj(){
   const ctx=g('c-fluxo-proj');if(!ctx)return;
   if(cFluxoProj){cFluxoProj.destroy();cFluxoProj=null;}
   const labels=[],saldos=[],rA=[],pA=[];
-  let acum=db.contas.reduce((s,c)=>s+(c.saldo??parseFloat(c.saldo_inicial)??0),0);
+  let acum=db.contas.reduce((s,c)=>s+(parseFloat(c.saldo)||0),0);
   const now=new Date();
   for(let i=0;i<30;i++){
-    const d=new Date(now);d.setDate(now.getDate()+i);
-    const ds=d.toISOString().split('T')[0];
+    const d=new Date(now);d.setDate(now.getDate()+i);const ds=d.toISOString().split('T')[0];
     const r=db.recebiveis.filter(x=>x.status!=='Recebido'&&x.data_venc===ds).reduce((s,x)=>s+parseFloat(x.valor_parcela||0),0);
     const p=db.despesas.filter(x=>x.status!=='Pago'&&x.data_venc===ds).reduce((s,x)=>s+parseFloat(x.valor||0),0);
     acum+=r-p;
     labels.push(`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`);
     saldos.push(acum);rA.push(r);pA.push(p);
   }
-  cFluxoProj=new Chart(ctx,{
-    type:'line',
-    data:{labels,datasets:[
-      {label:'Saldo',data:saldos,borderColor:'#c9a84c',backgroundColor:'rgba(201,168,76,.1)',fill:true,tension:.4},
-      {label:'Receitas',data:rA,borderColor:'#4caf87',backgroundColor:'rgba(76,175,135,.07)',fill:true,tension:.3,pointRadius:2},
-      {label:'Despesas',data:pA,borderColor:'#e05c5c',backgroundColor:'rgba(224,92,92,.07)',fill:true,tension:.3,pointRadius:2}
-    ]},
-    options:{responsive:true,plugins:{legend:{labels:{color:'#a0a8bc',font:{size:11}}}},
-      scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6b7494',maxTicksLimit:10}},
-              y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a0a8bc',callback:v=>'R$'+Number(v).toLocaleString('pt-BR')}}}}
-  });
+  cFluxoProj=new Chart(ctx,{type:'line',data:{labels,datasets:[{label:'Saldo',data:saldos,borderColor:'#c9a84c',backgroundColor:'rgba(201,168,76,.1)',fill:true,tension:.4},{label:'Receitas',data:rA,borderColor:'#4caf87',backgroundColor:'rgba(76,175,135,.07)',fill:true,tension:.3,pointRadius:2},{label:'Despesas',data:pA,borderColor:'#e05c5c',backgroundColor:'rgba(224,92,92,.07)',fill:true,tension:.3,pointRadius:2}]},options:{responsive:true,plugins:{legend:{labels:{color:'#a0a8bc',font:{size:11}}}},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6b7494',maxTicksLimit:10}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#a0a8bc',callback:v=>'R$'+Number(v).toLocaleString('pt-BR')}}}}});
   const t=today();
   const future=[
     ...db.recebiveis.filter(r=>r.status!=='Recebido'&&r.data_venc>=t).map(r=>({data:r.data_venc,desc:'Honorário: '+cliName(r.cliente_id),tipo:'Receita',valor:r.valor_parcela})),
     ...db.despesas.filter(d=>d.status!=='Pago'&&d.data_venc>=t).map(d=>({data:d.data_venc,desc:d.descricao,tipo:'Despesa',valor:-d.valor}))
   ].sort((a,b)=>a.data.localeCompare(b.data));
   const tb=g('tb-fluxo-proj');
-  if(tb) tb.innerHTML=future.length?future.map(f=>`<tr>
-    <td>${fd(f.data)}</td><td>${esc(f.desc)}</td>
-    <td><span class="badge ${f.tipo==='Receita'?'badge-green':'badge-red'}">${f.tipo}</span></td>
-    <td style="color:${f.valor>=0?'var(--success)':'var(--danger)'}">${fm(Math.abs(f.valor))}</td>
-  </tr>`).join(''):'<tr class="empty-row"><td colspan="4">Nenhum lançamento futuro.</td></tr>';
+  if(tb)tb.innerHTML=future.length?future.map(f=>`<tr><td>${fd(f.data)}</td><td>${esc(f.desc)}</td><td><span class="badge ${f.tipo==='Receita'?'badge-green':'badge-red'}">${f.tipo}</span></td><td style="color:${f.valor>=0?'var(--success)':'var(--danger)'}">${fm(Math.abs(f.valor))}</td></tr>`).join(''):'<tr class="empty-row"><td colspan="4">Nenhum lançamento futuro.</td></tr>';
 }
-
 function renderInadimp(){
   const t=today();
   const inadimp=db.recebiveis.filter(r=>r.status!=='Recebido'&&r.data_venc<t);
   const total=inadimp.reduce((s,r)=>s+parseFloat(r.valor_parcela||0),0);
   setText('rel-inadimp-val',fm(total));
   const tb=g('tb-inadimp');
-  if(tb) tb.innerHTML=inadimp.length?inadimp.map(r=>{
+  if(tb)tb.innerHTML=inadimp.length?inadimp.map(r=>{
     const dias=Math.floor((new Date()-new Date(r.data_venc+'T12:00:00'))/86400000);
-    return`<tr>
-      <td>${cliName(r.cliente_id)}</td><td>${procNum(r.processo_id)}</td>
-      <td><span class="badge badge-blue">${esc(r.tipo)}</span></td>
-      <td>${fm(r.valor_parcela)}</td><td>${fd(r.data_venc)}</td>
-      <td><span class="badge badge-red">${dias} dia(s)</span></td>
-    </tr>`;
+    return`<tr><td>${cliName(r.cliente_id)}</td><td>${procNum(r.processo_id)}</td><td><span class="badge badge-blue">${esc(r.tipo)}</span></td><td>${fm(r.valor_parcela)}</td><td>${fd(r.data_venc)}</td><td><span class="badge badge-red">${dias} dia(s)</span></td></tr>`;
   }).join(''):'<tr class="empty-row"><td colspan="6">Sem atrasos. ✅</td></tr>';
 }
 
-/* ══════════════════════════════════
-   CARGA DE DADOS EXTERNOS
-   Chame loadFromJSON(data) com o objeto vindo do n8n ou de um arquivo .json.
-   Estrutura esperada (todos os campos são opcionais):
-   {
-     clientes:    [...],
-     processos:   [...],
-     advogados:   [...],
-     contas:      [...],
-     recebiveis:  [...],
-     despesas:    [...],
-     repasses:    [...],
-     transferencias: [...]
-   }
-══════════════════════════════════ */
-function loadFromJSON(data){
-  if(!data||typeof data!=='object') return;
-
-  // Clientes
-  if(Array.isArray(data.clientes)){
-    data.clientes.forEach(c=>{
-      if(!c.id) c.id=uid();
-      db.clientes.push(c);
-      prependRow('tb-clientes',`<tr>
-        <td>${esc(c.nome)}</td>
-        <td><span class="badge ${c.tipo==='PF'?'badge-blue':'badge-gold'}">${esc(c.tipo)}</span></td>
-        <td style="font-family:'DM Mono',monospace;font-size:.8rem">${esc(c.cpf_cnpj)}</td>
-        <td>${esc(c.email)||'—'}</td><td>${esc(c.telefone)||'—'}</td><td>${esc(c.endereco)||'—'}</td>
-      </tr>`);
-    });
-    setText('cnt-cli',db.clientes.length);
-  }
-
-  // Processos
-  if(Array.isArray(data.processos)){
-    data.processos.forEach(p=>{
-      if(!p.id) p.id=uid();
-      db.processos.push(p);
-      const cli=db.clientes.find(c=>c.id==p.cliente_id);
-      const sc={'Em andamento':'badge-green','Aguardando':'badge-yellow','Encerrado':'badge-red','Suspenso':'badge-blue'}[p.status]||'badge-gold';
-      prependRow('tb-processos',`<tr>
-        <td style="font-family:'DM Mono',monospace;font-size:.78rem">${esc(p.numero)}</td>
-        <td>${esc(p.vara)}</td>
-        <td>${cli?esc(cli.nome):'—'}</td>
-        <td>${esc(p.natureza)}</td>
-        <td>${fm(p.valor_causa||0)}</td>
-        <td><span class="badge ${sc}">${esc(p.status)}</span></td>
-      </tr>`);
-    });
-    setText('cnt-proc',db.processos.length);
-  }
-
-  // Advogados
-  if(Array.isArray(data.advogados)){
-    data.advogados.forEach(a=>{
-      if(!a.id) a.id=uid();
-      db.advogados.push(a);
-      prependRow('tb-advogados',`<tr>
-        <td>${esc(a.nome)}</td>
-        <td><span class="badge badge-gold">${esc(a.cargo)}</span></td>
-        <td>${esc(a.email)||'—'}</td>
-        <td>${esc(a.banco)||'—'}</td><td>${esc(a.conta_bancaria)||'—'}</td>
-        <td>${a.percentual!=null?a.percentual+'%':'—'}</td>
-      </tr>`);
-    });
-    setText('cnt-adv',db.advogados.length);
-  }
-
-  // Contas bancárias
-  if(Array.isArray(data.contas)){
-    data.contas.forEach(ct=>{
-      if(!ct.id) ct.id=uid();
-      if(ct.saldo==null) ct.saldo=parseFloat(ct.saldo_inicial)||0;
-      db.contas.push(ct);
-      prependRow('tb-contas',`<tr>
-        <td>${esc(ct.banco)}</td><td>${esc(ct.agencia)}</td>
-        <td style="font-family:'DM Mono',monospace">${esc(ct.numero_conta)}</td>
-        <td>${fm(ct.saldo_inicial)}</td>
-        <td id="saldo-cta-${ct.id}">${fm(ct.saldo)}</td>
-        <td>${esc(ct.descricao)||'—'}</td>
-      </tr>`);
-    });
-    setText('cnt-cta',db.contas.length);
-  }
-
-  // Recebíveis
-  if(Array.isArray(data.recebiveis)){
-    data.recebiveis.forEach(r=>{if(!r.id)r.id=uid();db.recebiveis.push(r);});
-  }
-
-  // Despesas
-  if(Array.isArray(data.despesas)){
-    data.despesas.forEach(d=>{
-      if(!d.id) d.id=uid();
-      db.despesas.push(d);
-      const sc=d.status==='Pago'?'badge-green':'badge-yellow';
-      const btn=d.status!=='Pago'?`<button class="btn btn-sm btn-success" onclick="pagarDesp(${d.id})">✔ Pagar</button>`:'—';
-      prependRow('tb-despesas',`<tr id="row-desp-${d.id}">
-        <td>${esc(d.descricao)}</td>
-        <td><span class="badge badge-blue">${esc(d.categoria)}</span></td>
-        <td style="color:var(--danger)">${fm(d.valor)}</td>
-        <td>${fd(d.data_venc)}</td>
-        <td>${esc(d.fornecedor)||'—'}</td>
-        <td id="st-desp-${d.id}"><span class="badge ${sc}">${esc(d.status)}</span></td>
-        <td>${btn}</td>
-      </tr>`);
-    });
-    setText('cnt-desp',db.despesas.length);
-  }
-
-  // Repasses
-  if(Array.isArray(data.repasses)){
-    data.repasses.forEach(r=>{
-      if(!r.id) r.id=uid();
-      db.repasses.push(r);
-      const adv=db.advogados.find(a=>a.id==r.advogado_id);
-      const proc=db.processos.find(p=>p.id==r.processo_id);
-      const sc=r.status==='Pago'?'badge-green':'badge-yellow';
-      const btn=r.status!=='Pago'?`<button class="btn btn-sm btn-success" onclick="pagarRep(${r.id})">✔ Pagar</button>`:'—';
-      prependRow('tb-repasses',`<tr id="row-rep-${r.id}">
-        <td>${adv?esc(adv.nome):'—'}</td>
-        <td>${proc?esc(proc.numero):'—'}</td>
-        <td>${fm(r.valor)}</td>
-        <td>${fd(r.data)}</td>
-        <td id="st-rep-${r.id}"><span class="badge ${sc}">${esc(r.status)}</span></td>
-        <td>${btn}</td>
-      </tr>`);
-    });
-    setText('cnt-rep',db.repasses.length);
-  }
-
-  // Transferências
-  if(Array.isArray(data.transferencias)){
-    data.transferencias.forEach(t=>{
-      if(!t.id) t.id=uid();
-      db.transferencias.push(t);
-      prependRow('tb-transf',`<tr>
-        <td>${fd(t.data)}</td>
-        <td>${esc(t.origem_nome||t.conta_origem)}</td>
-        <td>${esc(t.destino_nome||t.conta_destino)}</td>
-        <td>${fm(t.valor)}</td>
-        <td>${esc(t.descricao)||'—'}</td>
-      </tr>`);
-    });
-  }
-
-  refreshSel();
-  renderRecebiveis();
-  renderDash();
-}
-
-/* ══════ INICIALIZAÇÃO ══════ */
+/* ── Init ── */
 document.addEventListener('DOMContentLoaded',()=>{
   const t=today();
   document.querySelectorAll('input[type="date"]').forEach(el=>{if(!el.value)el.value=t;});
-
-  // Verifica se as configurações do GitHub foram preenchidas
-  if(GITHUB_USER==='SEU_USUARIO' || GITHUB_REPO==='SEU_REPOSITORIO'){
-    toast('⚠️ Configure GITHUB_USER e GITHUB_REPO no início do script.','info');
-    renderDash(); // renderiza dashboard vazio mesmo assim
-    return;
-  }
-
-  // Busca os dados do GitHub ao iniciar
-  carregarGitHub(false);
+  preencherCredenciaisSalvas();
+  ['inp-user','inp-repo','inp-branch','inp-token'].forEach(id=>{
+    const el=g(id);if(el)el.addEventListener('keydown',e=>{if(e.key==='Enter')fazerLogin();});
+  });
 });
 </script>
 </body>
